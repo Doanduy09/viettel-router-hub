@@ -147,13 +147,13 @@
     },
     {
       "id": "zte-h3601p",
-      "name": "ZTE ZXHN H3601P (Home WiFi 6)",
+      "name": "ZTE ZXHN H3601P / HV3601P / H3600 (Home WiFi 6)",
       "vendor": "ZTE",
       "type": "Mesh Wi-Fi 6 / Router",
       "doc": "docs/devices/zte-h3601p.md",
       "revisions": [
         {
-          "rev": "V9 (Sanechips ZX279128S)",
+          "rev": "H3601P V9 (Sanechips ZX279128S)",
           "soc": "Sanechips ZX279128S (Dual-core ARM Cortex-A9 + NPU)",
           "ram": "256 MB - 512 MB (tùy lô)",
           "flash": "256 MB SPI-NAND",
@@ -164,7 +164,7 @@
           "risk_level": "Cao (Nhiều biến thể phần cứng giữa các lô)"
         },
         {
-          "rev": "Các lô OEM khác (Realtek / MediaTek)",
+          "rev": "HV3601P / H3600 & các lô OEM khác",
           "soc": "Thay đổi theo từng lô nhà mạng (kiểm tra bootlog UART)",
           "ram": "256 MB",
           "flash": "128 MB - 256 MB SPI-NAND",
@@ -178,13 +178,13 @@
     },
     {
       "id": "zte-f6600p-f6601p",
-      "name": "ZTE ZXHN F6600P / F6601P (ONT Wi-Fi 6)",
+      "name": "ZTE ZXHN F6600P / F6601P / F6600M (ONT Wi-Fi 6)",
       "vendor": "ZTE",
       "type": "GPON ONT Wi-Fi 6",
       "doc": "docs/devices/zte-f670y-h196a.md",
       "revisions": [
         {
-          "rev": "F6600P / F6601P (AX3000 GPON ONT EasyMesh)",
+          "rev": "F6600P / F6601P / F6600M (AX3000 GPON ONT EasyMesh)",
           "soc": "ZTE GPON SoC Wi-Fi 6",
           "ram": "256 MB - 512 MB",
           "flash": "128 MB - 256 MB",
@@ -269,7 +269,7 @@
     },
     {
       "id": "dasan-h646gm-v",
-      "name": "Viettel / DASAN (DZS) H646GM-V, H640W / H646W & W520ce",
+      "name": "Viettel / DASAN (DZS) H646GM-V, H640W / H646W / H640DW / H646EW / H660GM & W520ce",
       "vendor": "DASAN / DZS",
       "type": "GPON ONT / Mesh Wi-Fi 5",
       "doc": "docs/devices/dasan-h646gm-v.md",
@@ -286,14 +286,14 @@
           "risk_level": "Cao nếu can thiệp flash (Mất LOID/GPON SN sẽ mất kết nối OLT)"
         },
         {
-          "rev": "H640W / H646W (ONT cũ) & W520ce (Mesh Wi-Fi 5)",
+          "rev": "H640W / H646W / H640DW / H646EW / H660GM (ONT) & W520ce (Mesh Wi-Fi 5)",
           "soc": "DASAN GPON / Mesh OEM",
           "ram": "128 MB",
           "flash": "64 MB - 128 MB",
           "wifi": "Wi-Fi 4/5 Dual-Band (tùy mã)",
-          "ports": "1x GPON + 4x LAN GbE (H640W/H646W); Ethernet GbE (W520ce)",
+          "ports": "1x GPON + 4x LAN GbE (ONT); Ethernet GbE (W520ce)",
           "openwrt_status": "Không hỗ trợ",
-          "unlock_status": "Dùng Bridge Mode (ONT) hoặc AP phụ (W520ce)",
+          "unlock_status": "Dùng Bridge Mode (ONT) hoặc AP phụ kéo dây (W520ce)",
           "risk_level": "Cao nếu can thiệp flash"
         }
       ]
@@ -346,6 +346,97 @@
           "openwrt_status": "Thử nghiệm hạn chế trong cộng đồng",
           "unlock_status": "Cần kiểm tra chính xác PCB & flash chip trước khi flash",
           "risk_level": "Cao"
+        }
+      ]
+    },
+    {
+      "id": "zte-f608-f600w",
+      "name": "ZTE ZXHN F608 / F600W (ONT GPON đời cũ)",
+      "vendor": "ZTE",
+      "type": "GPON ONT Wi-Fi 4",
+      "doc": "docs/devices/viettel-legacy-onts-and-mesh.md",
+      "revisions": [
+        {
+          "rev": "F608 / F600W (GPON ONT 2.4G đời cũ)",
+          "soc": "ZTE GPON SoC đời cũ",
+          "ram": "64 MB - 128 MB",
+          "flash": "16 MB - 64 MB",
+          "wifi": "N300 Wi-Fi 4 (2.4 GHz)",
+          "ports": "1x GPON SC/APC + 4x LAN (100M/1G tùy lô) + FXS",
+          "openwrt_status": "Không hỗ trợ (Mất GPON OMCI & bộ nhớ nhỏ)",
+          "unlock_status": "Giải mã config.bin (zte-config-utility); khuyến nghị Bridge Mode hoặc đổi ONT Wi-Fi 6",
+          "risk_level": "Cao nếu can thiệp flash"
+        }
+      ]
+    },
+    {
+      "id": "huawei-hg8045-hg8245",
+      "name": "Huawei EchoLife HG8045A5 / HG8245H / HG8245W5 (ONT GPON đời cũ)",
+      "vendor": "Huawei",
+      "type": "GPON ONT Wi-Fi 4 / Wi-Fi 5",
+      "doc": "docs/devices/huawei-hg8145x6-v5.md",
+      "revisions": [
+        {
+          "rev": "HG8045A5 / HG8245H (Wi-Fi 4) & HG8245W5 (Wi-Fi 5 AC1200)",
+          "soc": "HiSilicon GPON SoC",
+          "ram": "128 MB - 256 MB",
+          "flash": "64 MB - 128 MB",
+          "wifi": "N300 (HG8045A5/HG8245H) hoặc AC1200 Dual-Band (HG8245W5)",
+          "ports": "1x GPON SC/APC + 4x LAN (100M/1G tùy mã) + FXS + USB",
+          "openwrt_status": "Không hỗ trợ (HiSilicon GPON đóng nguồn)",
+          "unlock_status": "Chuyển Bridge Mode nối sang router OpenWrt (bảo toàn PLOAM/GPON SN)",
+          "risk_level": "Cao nếu can thiệp flash"
+        }
+      ]
+    },
+    {
+      "id": "nokia-g-series-ont",
+      "name": "Nokia G-Series GPON ONT (G-240W-C / G-240W-F / G-140W-H)",
+      "vendor": "Nokia",
+      "type": "GPON ONT Wi-Fi 5",
+      "doc": "docs/devices/viettel-legacy-onts-and-mesh.md",
+      "revisions": [
+        {
+          "rev": "G-240W-C / G-240W-F / G-140W-H (OLT Nokia khu vực)",
+          "soc": "Nokia / Broadcom / Realtek GPON SoC (tùy lô)",
+          "ram": "128 MB - 256 MB",
+          "flash": "128 MB",
+          "wifi": "AC1200 Wi-Fi 5 Dual-Band",
+          "ports": "1x GPON SC/APC + 4x LAN GbE + FXS + USB",
+          "openwrt_status": "Không hỗ trợ (Stack GPON OMCI Nokia đóng hoàn toàn)",
+          "unlock_status": "Chuyển Bridge Mode đẩy PPPoE sang router OpenWrt phía sau",
+          "risk_level": "Cao nếu can thiệp flash"
+        }
+      ]
+    },
+    {
+      "id": "tplink-hx220-hx510-ex220",
+      "name": "TP-Link Aginet HX220 / HX510 / EX220 (Mesh & Router Wi-Fi 6)",
+      "vendor": "TP-Link",
+      "type": "Mesh Wi-Fi 6 / ISP Router",
+      "doc": "docs/devices/viettel-legacy-onts-and-mesh.md",
+      "revisions": [
+        {
+          "rev": "HX220 (AX1800 Mesh) & HX510 (AX3000 Mesh)",
+          "soc": "MediaTek / Broadcom ISP Aginet (tùy lô)",
+          "ram": "256 MB",
+          "flash": "128 MB (khóa chữ ký Aginet)",
+          "wifi": "AX1800 / AX3000 Wi-Fi 6 Dual-Band (EasyMesh)",
+          "ports": "3x GbE (HX220/HX510)",
+          "openwrt_status": "Chưa hỗ trợ (Firmware Aginet EasyMesh đóng)",
+          "unlock_status": "Dùng làm AP / Mesh có dây sau router chính OpenWrt",
+          "risk_level": "Cao nếu can thiệp flash"
+        },
+        {
+          "rev": "EX220 v1 / v2 (Bản VN phổ biến 16MB SPI-NOR)",
+          "soc": "MediaTek MT7621AT + MT7915D",
+          "ram": "128 MB - 256 MB",
+          "flash": "16 MB SPI-NOR (KHÁC hoàn toàn bản RU MTS 128MB NAND)",
+          "wifi": "AX1800 Wi-Fi 6 Dual-Band",
+          "ports": "1x WAN GbE + 4x LAN GbE",
+          "openwrt_status": "Bản 16MB SPI-NOR không đủ flash cho bộ DoanDuy đầy đủ (KHÔNG flash chéo ảnh ex220-v1-nand)",
+          "unlock_status": "Dùng firmware gốc làm AP hoặc tự build OpenWrt tối giản cho đúng mã SPI-NOR",
+          "risk_level": "Rất cao nếu nhầm giữa SPI-NOR 16MB và RU NAND 128MB"
         }
       ]
     }

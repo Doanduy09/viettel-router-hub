@@ -1,4 +1,4 @@
-# Hồ Sơ Kỹ Thuật: Huawei OptiXstar HG8145X6 (Wi-Fi 6), EchoLife HG8145V5 & WA8021V5
+# Hồ Sơ Kỹ Thuật: Huawei OptiXstar HG8145X6 (Wi-Fi 6), EchoLife HG8145V5 / WA8021V5 & Đời Cũ (HG8045A5 / HG8245H / HG8245W5)
 
 ## 1. Huawei OptiXstar HG8145X6 / HG8145X6-10 / HG8145X6-12 (ONT Wi-Fi 6)
 
@@ -21,3 +21,9 @@
 - **Vai trò:** Node phụ mở rộng vùng phủ sóng Home WiFi chuẩn Wi-Fi 5 AC1200 đi kèm các gói Mesh cũ của Viettel.
 - **Cổng kết nối:** Cổng Gigabit hỗ trợ kéo dây Ethernet backhaul giữa các node.
 - **OpenWrt:** **Không hỗ trợ** (chipset HiSilicon đóng nguồn). Nên giữ firmware gốc chạy ở chế độ AP/Mesh phụ.
+
+## 4. Huawei EchoLife HG8045A5 / HG8245H / HG8245W5 (GPON ONT Đời Cũ)
+
+- **Vai trò:** Các dòng GPON ONT thế hệ trước của Huawei phân phối rộng rãi trên mạng Viettel (`HG8045A5` 2.4G Wi-Fi 4, `HG8245H` 4x GbE + FXS Wi-Fi 4, `HG8245W5` Wi-Fi 5 AC1200).
+- **OpenWrt:** **Không hỗ trợ** (SoC HiSilicon GPON đóng nguồn).
+- **Khuyến nghị:** Giữ nguyên firmware quang để chạy **Bridge Mode** (bảo toàn PLOAM/GPON SN) kết nối tới router chính chạy `Duydoan-IPQ-MTK`.

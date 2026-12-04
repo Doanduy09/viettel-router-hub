@@ -1,8 +1,8 @@
-# Hồ Sơ Kỹ Thuật: ZTE ZXHN H3601P (Home WiFi 6)
+# Hồ Sơ Kỹ Thuật: ZTE ZXHN H3601P / HV3601P / H3600 (Home WiFi 6)
 
 ## 1. Cảnh báo quan trọng về Hardware Revision
 
-Dòng **ZTE ZXHN H3601P** phân phối bởi các nhà mạng (trong đó có Viettel) tồn tại **nhiều phiên bản bo mạch khác nhau** tùy lô sản xuất.
+Dòng **ZTE ZXHN H3601P** (cùng các biến thể nhà mạng **HV3601P** và **H3600**) phân phối bởi Viettel tồn tại **nhiều phiên bản bo mạch khác nhau** tùy lô sản xuất.
 
 - **Bản V9 (đã có nghiên cứu OpenWrt chuyên sâu):** Sử dụng SoC **Sanechips ZX279128S** (Dual-core ARM Cortex-A9 + NPU), Flash **256 MiB SPI-NAND**, Wi-Fi 6 dùng `mt76`. Tài liệu mổ xẻ và port OpenWrt độc lập nằm tại [`wmemcmp/h3601p`](https://github.com/wmemcmp/h3601p).
 - **Các lô OEM khác:** Có thể khác SoC hoặc chip Flash. **Tuyệt đối không nạp ảnh firmware V9 lên máy chưa kiểm chứng đúng chip qua UART.**
