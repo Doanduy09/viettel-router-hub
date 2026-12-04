@@ -57,8 +57,7 @@
       "type": "Access Point / Mesh Wi-Fi 5",
       "doc": "docs/devices/viettel-vap-120wd.md",
       "dts_urls": [
-        "https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/master/target/linux/ramips/dts/mt7621_viettel_vap-120wd.dts",
-        "https://github.com/openwrt/openwrt/pull/16610"
+        "https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/master/target/linux/ramips/dts/mt7621_viettel_vap-120wd.dts"
       ],
       "revisions": [
         {
@@ -68,9 +67,9 @@
           "flash": "128 MB Parallel NAND (u-boot@0x0, factory@0x100000, kernel@0x140000, ubi@0x540000)",
           "wifi": "AC1200 (MT7615DN: 2.4G 300 Mbps + 5G 867 Mbps)",
           "ports": "1x WAN GbE + 2x LAN GbE",
-          "openwrt_status": "Hỗ trợ (Duydoan-IPQ-MTK master ramips-mt7621 Không PassWall & OpenWrt PR #16610)",
+          "openwrt_status": "Hỗ trợ build trên Duydoan-IPQ-MTK master ramips-mt7621 Không PassWall (dựa trên OpenWrt PR #16610 chưa merge upstream)",
           "unlock_status": "Bật SSH offline bằng giải mã backup AES-256-CBC (vap120wd-openssh)",
-          "risk_level": "Trung bình (Bắt buộc backup bootloader/factory qua UART/SSH; RAM 128MB không chạy PassWall2)"
+          "risk_level": "Trung bình (Bắt buộc backup u-boot/config/factory qua UART/SSH; RAM 128MB không chạy PassWall2)"
         }
       ]
     },
@@ -134,14 +133,14 @@
       "revisions": [
         {
           "rev": "vGP-42X6V1 (EasyMesh Controller cặp với vAP-32X6V1)",
-          "soc": "SoC GPON Wi-Fi 6 OEM",
-          "ram": "256 MB - 512 MB",
-          "flash": "128 MB - 256 MB",
+          "soc": "EcoNet EN7523 (ARMv7 Dual-core)",
+          "ram": "512 MiB",
+          "flash": "128 MiB SPI-NAND",
           "wifi": "AX3000 Wi-Fi 6 Dual-Band (EasyMesh)",
           "ports": "1x GPON SC/APC + 4x LAN GbE",
-          "openwrt_status": "Không hỗ trợ (Driver quang GPON OMCI đóng)",
-          "unlock_status": "Chạy Bridge Mode hoặc giữ làm ONT chính + ghép node 32X6",
-          "risk_level": "Cao nếu can thiệp flash (Mất LOID/GPON SN)"
+          "openwrt_status": "Port cộng đồng thử nghiệm Ethernet/Wi-Fi (realldz/econet-42x6-openwrt), MẤT đường quang GPON (không thuộc pipeline MTK/IPQ)",
+          "unlock_status": "Giữ firmware gốc chạy Bridge Mode để bảo toàn đường quang OLT",
+          "risk_level": "Cao nếu can thiệp flash (Mất LOID/GPON SN và mất quang GPON)"
         }
       ]
     },

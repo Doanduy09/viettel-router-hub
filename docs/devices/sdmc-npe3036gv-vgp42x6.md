@@ -15,9 +15,10 @@
 ## 2. Viettel vGP-42X6V1 (Modem ONT GPON Wi-Fi 6 EasyMesh)
 
 - **Vai trò:** Modem quang GPON Wi-Fi 6 thế hệ nâng cấp từ dòng `vG-421WD`, đóng vai trò **EasyMesh Controller** ghép trực tiếp với node phụ **`vAP-32X6V1` (Viettel 32X6)**
+- **Phần cứng xác thực (cộng đồng):** SoC **EcoNet EN7523**, **512 MiB RAM**, **128 MiB SPI-NAND** (nguồn: [`realldz/econet-42x6-openwrt`](https://github.com/realldz/econet-42x6-openwrt))
 - **Wi-Fi:** **Wi-Fi 6 AX3000** băng tần kép (802.11ax)
 - **Cổng mạng:** 1x GPON SC/APC + 4x LAN Gigabit
-- **OpenWrt:** **Không hỗ trợ** (khóa OLT/OMCI)
+- **OpenWrt:** Có port cộng đồng độc lập thử nghiệm [`realldz/econet-42x6-openwrt`](https://github.com/realldz/econet-42x6-openwrt) chạy được Ethernet & Wi-Fi, nhưng **đường quang GPON/OMCI không hoạt động** (không thể dùng làm ONT quang chính sau khi flash). Không thuộc pipeline MediaTek/Qualcomm của `Duydoan-IPQ-MTK`.
 
 ## 3. Khuyến nghị vận hành
 
