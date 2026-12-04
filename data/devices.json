@@ -65,7 +65,7 @@
           "rev": "MT7621AT (OEM FW vAP-1.82-230928)",
           "soc": "MediaTek MT7621AT (Dual-core MIPS 880 MHz)",
           "ram": "128 MB DDR3",
-          "flash": "128 MB SPI-NAND (factory@0x100000, kernel@0x140000, ubi@0x540000)",
+          "flash": "128 MB Parallel NAND (u-boot@0x0, factory@0x100000, kernel@0x140000, ubi@0x540000)",
           "wifi": "AC1200 (MT7615DN: 2.4G 300 Mbps + 5G 867 Mbps)",
           "ports": "1x WAN GbE + 2x LAN GbE",
           "openwrt_status": "Hỗ trợ (Duydoan-IPQ-MTK master ramips-mt7621 Không PassWall & OpenWrt PR #16610)",
