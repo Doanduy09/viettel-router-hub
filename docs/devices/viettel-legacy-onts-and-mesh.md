@@ -1,6 +1,6 @@
 # Hồ Sơ Kỹ Thuật: Các Dòng ONT Đời Cũ & Router/Mesh Phụ Triển Khai Trên Hạ Tầng Viettel
 
-Trang này tổng hợp các dòng thiết bị đời cũ (Wi-Fi 4 / Wi-Fi 5 GPON ONT) và các lô thiết bị phân phối theo khu vực (Nokia ONT, TP-Link Aginet Mesh) để đảm bảo **độ phủ 100% hệ sinh thái thiết bị mạng Viettel tại Việt Nam**.
+Trang này tổng hợp các dòng thiết bị đời cũ (Wi-Fi 4 / Wi-Fi 5 GPON ONT) và các lô thiết bị phân phối theo khu vực (Nokia ONT, TP-Link Aginet Mesh) trong phạm vi danh mục `data/devices.json` (cập nhật 2026-12-04).
 
 ---
 

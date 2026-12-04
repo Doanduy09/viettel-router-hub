@@ -132,6 +132,59 @@ class TestCatalogLab(unittest.TestCase):
         with self.assertRaises(ValueError):
             sync_github_stats.build_graphql_query(["invalid-no-slash"])
 
+    def test_rejects_invalid_calendar_timestamp(self) -> None:
+        repos_copy = copy.deepcopy(self.repos_doc)
+        repos_copy["repos"][0]["pushed_at"] = "2026-02-30T00:00:00Z"
+        errors = catalog.validate_data(self.devices_doc, repos_copy, ROOT)
+        self.assertTrue(any("invalid ISO-8601 UTC pushed_at" in e for e in errors))
+
+    def test_rejects_bad_schema_version_and_category_value(self) -> None:
+        dev_copy = copy.deepcopy(self.devices_doc)
+        dev_copy["schema_version"] = 2
+        repos_copy = copy.deepcopy(self.repos_doc)
+        repos_copy["categories"][0]["title"] = ""
+        errors = catalog.validate_data(dev_copy, repos_copy, ROOT)
+        self.assertTrue(any("schema_version" in e for e in errors))
+        self.assertTrue(any("categories[" in e for e in errors))
+
+    def test_rejects_duplicate_readme_markers(self) -> None:
+        dup = (
+            "<!-- BEGIN:A -->x<!-- END:A -->\n"
+            "<!-- BEGIN:A -->y<!-- END:A -->\n"
+        )
+        with self.assertRaises(ValueError):
+            catalog.replace_block(dup, "<!-- BEGIN:A -->", "<!-- END:A -->", "z")
+
+    def test_graphql_maps_null_language_to_na(self) -> None:
+        sample_doc = {
+            "updated_at": "2026-01-01",
+            "repos": [
+                {
+                    "full_name": "Doanduy09/Duydoan-IPQ-MTK",
+                    "stars": 1,
+                    "forks": 0,
+                    "pushed_at": "2026-01-01T00:00:00Z",
+                    "archived": False,
+                    "language": "C",
+                }
+            ],
+        }
+        mock_gql = {
+            "data": {
+                "r0": {
+                    "stargazerCount": 1,
+                    "forkCount": 0,
+                    "pushedAt": "2026-01-01T00:00:00Z",
+                    "isArchived": False,
+                    "primaryLanguage": None,
+                }
+            }
+        }
+        updated, changed = sync_github_stats.apply_graphql_results(sample_doc, mock_gql)
+        self.assertEqual(updated, 1)
+        self.assertTrue(changed)
+        self.assertEqual(sample_doc["repos"][0]["language"], "N/A")
+
 
 if __name__ == "__main__":
     unittest.main()

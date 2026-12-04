@@ -27,7 +27,7 @@
 
 ## 3. Firmware & Kho mã nguồn hỗ trợ
 
-- **ImmortalWrt 25.12 (`mt_wifi` + HNAT/WED, có sẵn `preloader.bin` & `bl31-uboot.fip`):** [`Doanduy09/Duydoan-IPQ-MTK`](https://github.com/Doanduy09/Duydoan-IPQ-MTK) (nhánh `filogic-wed-25.12`, profile `viettel_32x6`).
+- **ImmortalWrt 25.12 (`mt_wifi` + HNAT/WED):** [`Doanduy09/Duydoan-IPQ-MTK`](https://github.com/Doanduy09/Duydoan-IPQ-MTK) (nhánh `filogic-wed-25.12`, profile `viettel_32x6` — xuất ảnh `sysupgrade.itb` cho máy đã cài U-BootMod; `ci-prepare.sh` lược bỏ `preloader.bin`/`bl31-uboot.fip`, cần lấy bộ nạp bootloader lần đầu từ các kho cộng đồng 32X6 bên dưới).
 - **ImmortalWrt SNAPSHOT Kernel 6.18 (`mt76` + PPE HNAT/WED):** [`Doanduy09/Duydoan-IPQ-MTK`](https://github.com/Doanduy09/Duydoan-IPQ-MTK) (nhánh `master` & `master-passwall`, profile `viettel_32x6` — nạp `sysupgrade.itb` sau khi đã chuyển sang U-BootMod).
 - **Cộng đồng ImmortalWrt / KeeneticOS cho 32X6:** [`CloudHoang/immortalwrt-mt798x-rebase`](https://github.com/CloudHoang/immortalwrt-mt798x-rebase), [`manhhaikd-dell/immortalwrt-Viettel-32x6-NEW`](https://github.com/manhhaikd-dell/immortalwrt-Viettel-32x6-NEW), [`thanhnhu/keenetic-32x6`](https://github.com/thanhnhu/keenetic-32x6).
 

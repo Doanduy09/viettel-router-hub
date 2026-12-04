@@ -5,9 +5,12 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import json
+import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -62,10 +65,37 @@ def escape_cell(text: str) -> str:
     return text.replace("|", "\\|").replace("\r", " ").replace("\n", " ").strip()
 
 
+def is_valid_utc_timestamp(ts: str) -> bool:
+    if not ISO_DATE_RE.match(ts):
+        return False
+    try:
+        datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")
+        return True
+    except ValueError:
+        return False
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), prefix=f".{path.name}.", suffix=".tmp")
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        os.replace(tmp_path, path)
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        raise
+
+
 def validate_data(
     devices_doc: dict[str, Any], repos_doc: dict[str, Any], root: Path = ROOT
 ) -> list[str]:
     errors: list[str] = []
+
+    if devices_doc.get("schema_version") != 1:
+        errors.append(f"data/devices.json: unsupported schema_version '{devices_doc.get('schema_version')}'")
+    if repos_doc.get("schema_version") != 1:
+        errors.append(f"data/repos.json: unsupported schema_version '{repos_doc.get('schema_version')}'")
 
     devices = devices_doc.get("devices")
     if not isinstance(devices, list) or not devices:
@@ -126,10 +156,19 @@ def validate_data(
 
     valid_cat_ids: set[str] = set()
     for cidx, cat in enumerate(categories):
-        if not isinstance(cat, dict) or not cat.get("id") or not cat.get("title"):
-            errors.append(f"data/repos.json: categories[{cidx}] requires 'id' and 'title'")
+        if (
+            not isinstance(cat, dict)
+            or not isinstance(cat.get("id"), str)
+            or not cat["id"].strip()
+            or not isinstance(cat.get("title"), str)
+            or not cat["title"].strip()
+        ):
+            errors.append(f"data/repos.json: categories[{cidx}] requires non-empty string 'id' and 'title'")
         else:
-            valid_cat_ids.add(str(cat["id"]))
+            cid = cat["id"]
+            if cid in valid_cat_ids:
+                errors.append(f"data/repos.json: categories[{cidx}] duplicate category id '{cid}'")
+            valid_cat_ids.add(cid)
 
     repos = repos_doc.get("repos")
     if not isinstance(repos, list) or not repos:
@@ -147,8 +186,13 @@ def validate_data(
             if field not in repo or repo[field] is None:
                 errors.append(f"{prefix} missing required field '{field}'")
 
-        full_name = str(repo.get("full_name", ""))
-        url = str(repo.get("url", ""))
+        for str_field in ("full_name", "url", "category", "language", "pushed_at", "summary"):
+            val = repo.get(str_field)
+            if val is not None and (not isinstance(val, str) or not val.strip()):
+                errors.append(f"{prefix} '{str_field}' must be a non-empty string")
+
+        full_name = repo.get("full_name") if isinstance(repo.get("full_name"), str) else ""
+        url = repo.get("url") if isinstance(repo.get("url"), str) else ""
         name_key = full_name.lower()
         if name_key in seen_names:
             errors.append(f"{prefix} duplicate full_name '{full_name}'")
@@ -164,8 +208,9 @@ def validate_data(
         elif url.lower() != f"https://github.com/{full_name}".lower():
             errors.append(f"{prefix} url '{url}' does not match full_name '{full_name}'")
 
-        if repo.get("category") not in valid_cat_ids:
-            errors.append(f"{prefix} unknown category '{repo.get('category')}'")
+        cat_val = repo.get("category")
+        if not isinstance(cat_val, str) or cat_val not in valid_cat_ids:
+            errors.append(f"{prefix} unknown category '{cat_val}'")
 
         models = repo.get("models")
         if not isinstance(models, list) or not models or not all(isinstance(m, str) and m.strip() for m in models):
@@ -179,8 +224,8 @@ def validate_data(
         if not isinstance(repo.get("archived"), bool):
             errors.append(f"{prefix} 'archived' must be a boolean")
 
-        pushed_at = str(repo.get("pushed_at", ""))
-        if not ISO_DATE_RE.match(pushed_at):
+        pushed_at = repo.get("pushed_at") if isinstance(repo.get("pushed_at"), str) else ""
+        if not is_valid_utc_timestamp(pushed_at):
             errors.append(f"{prefix} invalid ISO-8601 UTC pushed_at '{pushed_at}'")
 
     return errors
@@ -240,10 +285,12 @@ def render_repos_sections(repos_doc: dict[str, Any]) -> str:
 
 
 def replace_block(content: str, start_marker: str, end_marker: str, body: str) -> str:
+    if content.count(start_marker) != 1 or content.count(end_marker) != 1:
+        raise ValueError(f"Expected exactly one marker pair: {start_marker} .. {end_marker}")
     start_idx = content.find(start_marker)
     end_idx = content.find(end_marker)
-    if start_idx == -1 or end_idx == -1 or end_idx < start_idx:
-        raise ValueError(f"Missing or malformed markers: {start_marker} .. {end_marker}")
+    if end_idx < start_idx:
+        raise ValueError(f"Malformed marker order: {start_marker} .. {end_marker}")
     before = content[: start_idx + len(start_marker)]
     after = content[end_idx:]
     return f"{before}\n{body}\n{after}"
@@ -267,8 +314,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     mode = "render" if args.render else "check"
 
-    devices_doc = load_json(DEVICES_PATH)
-    repos_doc = load_json(REPOS_PATH)
+    try:
+        devices_doc = load_json(DEVICES_PATH)
+        repos_doc = load_json(REPOS_PATH)
+    except (OSError, ValueError) as exc:
+        print(f"[ERROR] Failed to load catalog JSON: {exc}", file=sys.stderr)
+        return 1
 
     errors = validate_data(devices_doc, repos_doc, ROOT)
     if errors:
@@ -276,11 +327,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[ERROR] {err}", file=sys.stderr)
         return 1
 
-    current_readme = README_PATH.read_text(encoding="utf-8")
-    expected_readme = build_readme(current_readme, devices_doc, repos_doc)
+    try:
+        current_readme = README_PATH.read_text(encoding="utf-8")
+        expected_readme = build_readme(current_readme, devices_doc, repos_doc)
+    except (OSError, ValueError) as exc:
+        print(f"[ERROR] README marker/read error: {exc}", file=sys.stderr)
+        return 1
 
     if mode == "render":
-        README_PATH.write_text(expected_readme, encoding="utf-8", newline="\n")
+        atomic_write_text(README_PATH, expected_readme)
         print(
             f"[OK] Rendered README.md ({len(devices_doc['devices'])} devices, "
             f"{len(repos_doc['repos'])} repositories)."

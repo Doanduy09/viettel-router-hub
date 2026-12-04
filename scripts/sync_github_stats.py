@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -76,9 +77,9 @@ def apply_graphql_results(repos_doc: dict[str, Any], gql_response: dict[str, Any
         if isinstance(node.get("isArchived"), bool) and repo.get("archived") != node["isArchived"]:
             repo["archived"] = node["isArchived"]
             changed = True
-        lang_obj = node.get("primaryLanguage")
-        if isinstance(lang_obj, dict) and lang_obj.get("name"):
-            new_lang = str(lang_obj["name"])
+        if "primaryLanguage" in node:
+            lang_obj = node.get("primaryLanguage")
+            new_lang = str(lang_obj["name"]) if isinstance(lang_obj, dict) and lang_obj.get("name") else "N/A"
             if repo.get("language") != new_lang:
                 repo["language"] = new_lang
                 changed = True
@@ -124,11 +125,15 @@ def main() -> int:
     if not changed:
         print(f"[OK] Checked {updated}/{len(repo_names)} repositories via 1 GraphQL request (no metadata changes).")
         return 0
-    REPOS_PATH.write_text(
-        json.dumps(repos_doc, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
+    fd, tmp_name = tempfile.mkstemp(dir=str(REPOS_PATH.parent), prefix=".repos.json.", suffix=".tmp")
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(repos_doc, indent=2, ensure_ascii=False) + "\n")
+        os.replace(tmp_path, REPOS_PATH)
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        raise
     print(f"[OK] Synced {updated}/{len(repo_names)} repositories via 1 GraphQL request (metadata updated).")
     return 0
 

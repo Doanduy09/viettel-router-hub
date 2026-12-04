@@ -12,7 +12,8 @@ Xem hướng dẫn đầy đủ tại [`docs/SAFETY.md`](docs/SAFETY.md):
 
 1. **Xác minh đúng Revision phần cứng:** Cùng tên model (`H3601P`, `H196A`, `F670Y`) nhưng khác lô sản xuất có thể khác SoC, chip Wi-Fi hoặc chip Flash (`SPI-NOR` vs `SPI-NAND`). Flash nhầm revision sẽ gây **hard brick**.
 2. **Bắt buộc backup các phân vùng sống còn trước khi flash:**
-   - Router MediaTek (`NR3053`, `32X6`, `vAP-120WD`): `BL2`, `FIP`/`bootloader`, `Factory` (chứa hiệu chuẩn RF Wi-Fi & địa chỉ MAC — mất `Factory` sẽ yếu/mất sóng Wi-Fi vĩnh viễn).
+   - Router MediaTek Filogic (`NR3053`, `32X6`): `BL2`, `FIP`, `Factory` (chứa hiệu chuẩn RF Wi-Fi & địa chỉ MAC — mất `Factory` sẽ yếu/mất sóng Wi-Fi vĩnh viễn).
+   - Router MediaTek Ramips (`vAP-120WD`): `u-boot`, `config`, `factory` (xem bảng MTD tại [`viettel-vap-120wd.md`](docs/devices/viettel-vap-120wd.md)).
    - Modem GPON ONT (`vG-421WD`, `H646GM-V`, `F670Y`, `F671Y`): `nvram`, `config`, **`GPON SN`**, **`LOID/SLID`**, `MAC`.
 3. **Không nạp OpenWrt lên Modem quang GPON ONT chính:** Driver quang OMCI là mã nguồn đóng; flash OpenWrt lên ONT sẽ làm mất xác thực quang với OLT nhà mạng. Giải pháp chuẩn là chuyển ONT sang **Bridge Mode** và quay PPPoE trên router OpenWrt/ImmortalWrt phía sau (ví dụ **SDMC NR3053** hoặc các dòng MediaTek Filogic / Qualcomm IPQ trong [`Doanduy09/Duydoan-IPQ-MTK`](https://github.com/Doanduy09/Duydoan-IPQ-MTK)).
 
