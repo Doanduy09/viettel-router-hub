@@ -22,14 +22,16 @@
       "category": "firmware",
       "models": [
         "SDMC NR3053",
-        "MediaTek Filogic (MT7981)"
+        "Viettel 32X6",
+        "Viettel vAP-120WD",
+        "Xiaomi 3G / 3 Pro"
       ],
       "stars": 1,
       "forks": 2,
       "language": "C",
-      "pushed_at": "2026-12-04T00:41:05Z",
+      "pushed_at": "2026-12-04T05:27:00Z",
       "archived": false,
-      "summary": "Hệ thống build ImmortalWrt 25.12 (Kernel 6.12 mt_wifi + HNAT/WED) & SNAPSHOT (Kernel 6.18 PPE HNAT/WED) của DOANDUY, hỗ trợ MediaTek MT7981 AX3000 (gồm Viettel NR3053), tích hợp LuCI Argon Tiếng Việt và luci-app-doanduy-modem."
+      "summary": "Hệ thống CI build đêm tự động ImmortalWrt 25.12 (K6.12 mt_wifi + HNAT/WED) & SNAPSHOT (K6.18 PPE HNAT/WED) của DOANDUY, hỗ trợ SDMC NR3053, Viettel 32X6, Viettel vAP-120WD (ramips-mt7621) cùng Xiaomi 3G/3 Pro, tích hợp LuCI Argon Tiếng Việt và luci-app-doanduy-modem."
     },
     {
       "full_name": "diepkhoa/sdmc-nr3053-repo",
@@ -243,6 +245,35 @@
       "summary": "Thông số phần cứng, DTS (mt7621_viettel_vap-120wd), bản đồ MTD, ảnh OpenWrt và hướng dẫn nạp qua UART TFTP cho Viettel vAP-120WD."
     },
     {
+      "full_name": "thanhnhu/keenetic-32x6",
+      "url": "https://github.com/thanhnhu/keenetic-32x6",
+      "category": "firmware",
+      "models": [
+        "Viettel 32X6"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "pushed_at": "2026-11-24T14:21:11Z",
+      "archived": false,
+      "summary": "Port và script biên dịch KeeneticOS dành cho router Viettel 32X6 (MediaTek MT7981B, 256MB RAM / 128MB SPI-NAND)."
+    },
+    {
+      "full_name": "mkst/zte-config-utility",
+      "url": "https://github.com/mkst/zte-config-utility",
+      "category": "unlock",
+      "models": [
+        "ZTE ZXHN F670Y / F671Y / F670L",
+        "ZTE ZXHN H196A / H3601P"
+      ],
+      "stars": 525,
+      "forks": 141,
+      "language": "Python",
+      "pushed_at": "2026-10-23T06:17:19Z",
+      "archived": false,
+      "summary": "Bộ công cụ Python chuẩn cộng đồng giải mã/mã hóa file backup config.bin cho nhiều dòng router & GPON ONT ZTE ZXHN."
+    },
+    {
       "full_name": "Tiendepchai/vap120wd-openssh",
       "url": "https://github.com/Tiendepchai/vap120wd-openssh",
       "category": "unlock",
@@ -410,6 +441,48 @@
       "pushed_at": "2025-06-30T12:08:38Z",
       "archived": false,
       "summary": "Script Python tự động khởi động lại ZTE H3601P và kiểm tra trạng thái thay đổi IP WAN."
+    },
+    {
+      "full_name": "Scydact/homeassistant-huawei-ont",
+      "url": "https://github.com/Scydact/homeassistant-huawei-ont",
+      "category": "automation",
+      "models": [
+        "Huawei HG8145X6-10"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "language": "N/A",
+      "pushed_at": "2025-07-13T05:37:59Z",
+      "archived": false,
+      "summary": "Tích hợp Home Assistant theo dõi thông số vận hành chỉ-đọc cho GPON ONT Huawei OptiXstar HG8145X6-10 và các dòng tương đương."
+    },
+    {
+      "full_name": "EnochT14/ontwatch",
+      "url": "https://github.com/EnochT14/ontwatch",
+      "category": "automation",
+      "models": [
+        "Huawei HG8145X6"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "pushed_at": "2026-08-13T21:17:12Z",
+      "archived": false,
+      "summary": "Dashboard tự host theo dõi tín hiệu quang, WAN/PPPoE, lưu lượng theo SSID và log sự kiện cho Huawei HG8145X6 GPON ONT."
+    },
+    {
+      "full_name": "msartawi/openrouterdesk",
+      "url": "https://github.com/msartawi/openrouterdesk",
+      "category": "automation",
+      "models": [
+        "ZTE ZXHN F6600P"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript",
+      "pushed_at": "2026-10-13T21:14:05Z",
+      "archived": false,
+      "summary": "Ứng dụng Windows local-first quản lý chỉ-đọc an toàn theo kiến trúc adapter, hỗ trợ đầu tiên cho ZTE F6600P."
     }
   ]
 }

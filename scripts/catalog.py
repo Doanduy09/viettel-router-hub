@@ -46,6 +46,7 @@ REQUIRED_REPO_FIELDS = (
     "summary",
 )
 GITHUB_URL_RE = re.compile(r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+HTTPS_URL_RE = re.compile(r"^https://[^\s\"'<>]+$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 
@@ -80,6 +81,10 @@ def validate_data(
         for field in REQUIRED_DEVICE_FIELDS:
             if field not in dev or dev[field] in (None, ""):
                 errors.append(f"{prefix} missing required field '{field}'")
+        for str_field in ("id", "name", "vendor", "type", "doc"):
+            val = dev.get(str_field)
+            if val is not None and (not isinstance(val, str) or not val.strip()):
+                errors.append(f"{prefix} '{str_field}' must be a non-empty string")
         dev_id = dev.get("id")
         if isinstance(dev_id, str):
             if dev_id in seen_device_ids:
@@ -87,10 +92,20 @@ def validate_data(
             seen_device_ids.add(dev_id)
 
         doc_rel = dev.get("doc")
-        if isinstance(doc_rel, str):
-            doc_path = root / doc_rel
-            if not doc_path.is_file():
+        if isinstance(doc_rel, str) and doc_rel.strip():
+            root_resolved = root.resolve()
+            doc_path = (root / doc_rel).resolve()
+            if not doc_path.is_relative_to(root_resolved):
+                errors.append(f"{prefix} doc path escapes repository root: {doc_rel}")
+            elif not doc_path.is_file():
                 errors.append(f"{prefix} referenced doc not found: {doc_rel}")
+
+        dts_urls = dev.get("dts_urls")
+        if dts_urls is not None:
+            if not isinstance(dts_urls, list) or not dts_urls or not all(
+                isinstance(u, str) and HTTPS_URL_RE.match(u) for u in dts_urls
+            ):
+                errors.append(f"{prefix} 'dts_urls' must be a non-empty list of https URLs")
 
         revisions = dev.get("revisions")
         if not isinstance(revisions, list) or not revisions:
@@ -178,10 +193,16 @@ def render_devices_table(devices_doc: dict[str, Any]) -> str:
     ]
     for dev in devices_doc["devices"]:
         dev_link = f"[**{escape_cell(dev['name'])}**]({dev['doc']})"
+        dts_urls = dev.get("dts_urls") or []
+        dts_links = " · ".join(
+            f"[DTS {i + 1}]({u})" for i, u in enumerate(dts_urls)
+        )
         for rev in dev["revisions"]:
             ram_flash = f"{escape_cell(rev['ram'])} / {escape_cell(rev['flash'])}"
             wifi_ports = f"{escape_cell(rev['wifi'])}; {escape_cell(rev['ports'])}"
             status = f"**OpenWrt:** {escape_cell(rev['openwrt_status'])}<br>**Unlock:** {escape_cell(rev['unlock_status'])}"
+            if dts_links:
+                status += f"<br>**DTS:** {dts_links}"
             lines.append(
                 f"| {dev_link} | {escape_cell(rev['rev'])} | {escape_cell(rev['soc'])} | "
                 f"{ram_flash} | {wifi_ports} | {status} | {escape_cell(rev['risk_level'])} |"

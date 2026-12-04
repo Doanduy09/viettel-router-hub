@@ -47,4 +47,6 @@ jobs:
           git add data/repos.json README.md
           git commit -m "chore: sync github router stats [skip ci]"
           git pull --rebase origin main
+          python3 scripts/catalog.py --check
+          python3 -m unittest discover -s tests -v
           git push origin main

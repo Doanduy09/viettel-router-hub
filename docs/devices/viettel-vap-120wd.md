@@ -2,12 +2,23 @@
 
 ## 1. Thông số phần cứng xác thực
 
-Dựa trên phân tích DTS và dump MTD từ cộng đồng ([`cuongpipe/120wd`](https://github.com/cuongpipe/120wd)):
+Dựa trên phân tích DTS & OpenWrt upstream PR [`openwrt/openwrt#16610`](https://github.com/openwrt/openwrt/pull/16610) cùng dump MTD từ cộng đồng ([`cuongpipe/120wd`](https://github.com/cuongpipe/120wd)):
 
-- **SoC:** MediaTek **MT7621AT** (Dual-core MIPS 880 MHz)
+- **SoC:** MediaTek **MT7621AT** (Dual-core MIPS 880 MHz, `ramips/mt7621`)
+- **RAM:** **128 MB DDR3**
+- **Flash:** **128 MB SPI-NAND** (`IMAGE_SIZE := 121600k`)
 - **Wi-Fi:** MediaTek **MT7615DN** (Dual-band AC1200: 2.4 GHz 300 Mbps + 5 GHz 867 Mbps)
-- **Cổng kết nối:** 1x WAN Gigabit + 2x LAN Gigabit
+- **Cổng kết nối:** 1x WAN Gigabit + 2x LAN Gigabit (`port@2=wan`, `port@3=lan1`, `port@4=lan2`)
 - **Firmware OEM phổ biến:** `vAP-1.82-230928`
+
+### Bản đồ phân vùng MTD (OpenWrt PR `#16610`)
+
+| Phân vùng | Địa chỉ bắt đầu | Kích thước | Ghi chú |
+| :--- | :--- | :--- | :--- |
+| `u-boot` + `config` | `0x000000` | `0x100000` (1 MiB) | Read-only — **Bắt buộc backup** |
+| `factory` | `0x100000` | `0x040000` (256 KiB) | EEPROM Wi-Fi MT7615DN & MAC (`0x4`, `0xe000`, `0xe006`) — **Bắt buộc backup** |
+| `kernel` | `0x140000` | `0x400000` (4 MiB) | Kernel LZMA uImage |
+| `ubi` | `0x540000` | `0x72c0000` (~114.75 MiB) | RootFS SquashFS + Overlay |
 
 ## 2. Mở SSH không cần hàn UART (Khuyến nghị)
 
@@ -17,7 +28,9 @@ Dựa trên phân tích DTS và dump MTD từ cộng đồng ([`cuongpipe/120wd`
    - Patch cấu hình trong gói TAR để kích hoạt dịch vụ SSH.
    - Mã hóa lại file backup và upload ngược lên router qua Web UI.
 
-## 3. Chuyển sang OpenWrt (Nâng cao)
+## 3. Chuyển sang OpenWrt / ImmortalWrt
 
-- Tham khảo file Device Tree (`mt7621_viettel_vap-120wd.dts.txt`), sơ đồ phân vùng MTD và hướng dẫn nạp ảnh OpenWrt qua **UART TFTP** tại [`cuongpipe/120wd`](https://github.com/cuongpipe/120wd).
+- **Bản build tự động hàng đêm (DOANDUY):** [`Doanduy09/Duydoan-IPQ-MTK`](https://github.com/Doanduy09/Duydoan-IPQ-MTK) — nhánh `master` (Kernel 6.18, target `ramips-mt7621`, profile `viettel_vap-120wd`, **bản Không PassWall** để tránh OOM trên RAM 128 MB).
+- **Nguồn DTS chuẩn:** [`mt7621_viettel_vap-120wd.dts`](https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/master/target/linux/ramips/dts/mt7621_viettel_vap-120wd.dts) (tích hợp từ PR [`openwrt/openwrt#16610`](https://github.com/openwrt/openwrt/pull/16610) & [`cuongpipe/120wd`](https://github.com/cuongpipe/120wd)).
+- **Nạp lần đầu:** Chuẩn bị ảnh `factory.bin` + TFTP server, kết nối UART (57600 8N1), bấm `2` vào chế độ nạp firmware bootloader → nhập `y` và địa chỉ TFTP.
 - **Bắt buộc backup** trước khi ghi đè: `bootloader.bin`, `factory.bin` (hiệu chuẩn sóng Wi-Fi MT7615DN) và `config.bin`.

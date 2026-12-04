@@ -56,28 +56,36 @@ def fetch_graphql(query: str, token: str, timeout: int = HTTP_TIMEOUT_SECONDS) -
     return json.loads(raw)
 
 
-def apply_graphql_results(repos_doc: dict[str, Any], gql_response: dict[str, Any]) -> int:
+def apply_graphql_results(repos_doc: dict[str, Any], gql_response: dict[str, Any]) -> tuple[int, bool]:
     data = gql_response.get("data") or {}
     updated = 0
+    changed = False
     for idx, repo in enumerate(repos_doc.get("repos", [])):
         node = data.get(f"r{idx}")
         if not isinstance(node, dict):
             continue
-        if isinstance(node.get("stargazerCount"), int):
+        if isinstance(node.get("stargazerCount"), int) and repo.get("stars") != node["stargazerCount"]:
             repo["stars"] = node["stargazerCount"]
-        if isinstance(node.get("forkCount"), int):
+            changed = True
+        if isinstance(node.get("forkCount"), int) and repo.get("forks") != node["forkCount"]:
             repo["forks"] = node["forkCount"]
-        if isinstance(node.get("pushedAt"), str) and node["pushedAt"]:
+            changed = True
+        if isinstance(node.get("pushedAt"), str) and node["pushedAt"] and repo.get("pushed_at") != node["pushedAt"]:
             repo["pushed_at"] = node["pushedAt"]
-        if isinstance(node.get("isArchived"), bool):
+            changed = True
+        if isinstance(node.get("isArchived"), bool) and repo.get("archived") != node["isArchived"]:
             repo["archived"] = node["isArchived"]
+            changed = True
         lang_obj = node.get("primaryLanguage")
         if isinstance(lang_obj, dict) and lang_obj.get("name"):
-            repo["language"] = str(lang_obj["name"])
+            new_lang = str(lang_obj["name"])
+            if repo.get("language") != new_lang:
+                repo["language"] = new_lang
+                changed = True
         updated += 1
-    if updated > 0:
+    if updated > 0 and changed:
         repos_doc["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    return updated
+    return updated, changed
 
 
 def main() -> int:
@@ -109,13 +117,19 @@ def main() -> int:
             file=sys.stderr,
         )
 
-    updated = apply_graphql_results(repos_doc, response)
+    updated, changed = apply_graphql_results(repos_doc, response)
+    if updated == 0:
+        print("[ERROR] GraphQL returned 0 valid repository records; refusing to write stale data.", file=sys.stderr)
+        return 1
+    if not changed:
+        print(f"[OK] Checked {updated}/{len(repo_names)} repositories via 1 GraphQL request (no metadata changes).")
+        return 0
     REPOS_PATH.write_text(
         json.dumps(repos_doc, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
         newline="\n",
     )
-    print(f"[OK] Synced {updated}/{len(repo_names)} repositories via 1 GraphQL request.")
+    print(f"[OK] Synced {updated}/{len(repo_names)} repositories via 1 GraphQL request (metadata updated).")
     return 0
 
 

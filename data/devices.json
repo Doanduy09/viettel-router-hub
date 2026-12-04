@@ -8,37 +8,140 @@
       "vendor": "SDMC (OEM cho Viettel)",
       "type": "Router Wi-Fi 6 / Mesh",
       "doc": "docs/devices/sdmc-nr3053-32x6.md",
+      "dts_urls": [
+        "https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/master/target/linux/mediatek/dts/mt7981b-viettel-nr3053.dts",
+        "https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/master/target/linux/mediatek/dts/mt7981b-sdmc-mt3053.dts"
+      ],
       "revisions": [
         {
-          "rev": "NR3053 / Viettel 32X6 (Filogic 820)",
+          "rev": "NR3053 (Filogic 820 — 512MB/256MB)",
           "soc": "MediaTek MT7981B (Dual-core A53 1.3 GHz)",
           "ram": "512 MB DDR3L",
           "flash": "256 MB SPI-NAND (Dosilicon DS35Q2GBS)",
           "wifi": "AX3000 (MT7976CN: 2.4G 574 Mbps + 5G 2402 Mbps 160MHz)",
           "ports": "1x WAN GbE + 3x LAN GbE (MT7531AE)",
-          "openwrt_status": "Hỗ trợ xuất sắc (OpenWrt 24.10 / ImmortalWrt 25.12 / KeeneticOS)",
-          "unlock_status": "Mở SSH/Telnet qua patch backup hoặc U-Boot web recovery",
-          "risk_level": "Thấp (Bắt buộc backup BL2/FIP/Factory)"
+          "openwrt_status": "Hỗ trợ xuất sắc (Duydoan-IPQ-MTK K6.12 & K6.18 / OpenWrt 24.10 / KeeneticOS)",
+          "unlock_status": "Mở SSH/Telnet qua patch backup (nr3053-tools) hoặc U-Boot web recovery",
+          "risk_level": "Thấp (Bắt buộc backup BL2/FIP/Factory; KHÔNG flash chéo ảnh 32X6)"
         }
       ]
     },
     {
       "id": "viettel-32x6",
-      "name": "Viettel 32X6 (H32X6 / AX3000)",
-      "vendor": "SDMC / Viettel",
+      "name": "Viettel 32X6 (vAP-32X6V1 / H32X6 AX3000)",
+      "vendor": "Viettel OEM (MT7981B)",
       "type": "Router Wi-Fi 6 / Mesh",
-      "doc": "docs/devices/sdmc-nr3053-32x6.md",
+      "doc": "docs/devices/viettel-32x6.md",
+      "dts_urls": [
+        "https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/filogic-wed-25.12/target/linux/mediatek/dts-ext/mt7981b-viettel-32x6.dts",
+        "https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/master/target/linux/mediatek/dts/mt7981b-viettel-32x6.dts"
+      ],
       "revisions": [
         {
-          "rev": "MT7981B (Cùng nền tảng phần cứng NR3053)",
+          "rev": "vAP-32X6V1 / 32X6 (Filogic 820 — 256MB/128MB)",
           "soc": "MediaTek MT7981B (Dual-core A53 1.3 GHz)",
-          "ram": "512 MB DDR3L",
-          "flash": "256 MB SPI-NAND",
-          "wifi": "AX3000 Wi-Fi 6 Dual-Band (160MHz)",
-          "ports": "1x WAN GbE + 3x LAN GbE",
-          "openwrt_status": "Hỗ trợ tốt (ImmortalWrt 25.12)",
-          "unlock_status": "Tương đồng quy trình NR3053 (kiểm tra layout MTD trước khi nạp)",
-          "risk_level": "Thấp–Trung bình (Kiểm tra đúng mã chip SPI-NAND)"
+          "ram": "256 MB DDR3L",
+          "flash": "128 MB SPI-NAND (Factory@0x180000, FIP@0x380000, ubi@0x580000)",
+          "wifi": "AX3000 (MT7976CN: 2.4G 574 Mbps + 5G 2402 Mbps 160MHz)",
+          "ports": "1x WAN GbE + 2x LAN GbE (MT7531AE)",
+          "openwrt_status": "Hỗ trợ tốt (Duydoan-IPQ-MTK K6.12 & K6.18 U-BootMod .itb / KeeneticOS)",
+          "unlock_status": "Nạp U-BootMod riêng của 32X6 (KHÔNG dùng FIP/ảnh 256MB của NR3053)",
+          "risk_level": "Trung bình — Hard brick nếu flash nhầm ảnh hoặc FIP của NR3053"
+        }
+      ]
+    },
+    {
+      "id": "viettel-vap-120wd",
+      "name": "Viettel vAP-120WD (Home WiFi 5)",
+      "vendor": "Viettel OEM",
+      "type": "Access Point / Mesh Wi-Fi 5",
+      "doc": "docs/devices/viettel-vap-120wd.md",
+      "dts_urls": [
+        "https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/master/target/linux/ramips/dts/mt7621_viettel_vap-120wd.dts",
+        "https://github.com/openwrt/openwrt/pull/16610"
+      ],
+      "revisions": [
+        {
+          "rev": "MT7621AT (OEM FW vAP-1.82-230928)",
+          "soc": "MediaTek MT7621AT (Dual-core MIPS 880 MHz)",
+          "ram": "128 MB DDR3",
+          "flash": "128 MB SPI-NAND (factory@0x100000, kernel@0x140000, ubi@0x540000)",
+          "wifi": "AC1200 (MT7615DN: 2.4G 300 Mbps + 5G 867 Mbps)",
+          "ports": "1x WAN GbE + 2x LAN GbE",
+          "openwrt_status": "Hỗ trợ (Duydoan-IPQ-MTK master ramips-mt7621 Không PassWall & OpenWrt PR #16610)",
+          "unlock_status": "Bật SSH offline bằng giải mã backup AES-256-CBC (vap120wd-openssh)",
+          "risk_level": "Trung bình (Bắt buộc backup bootloader/factory qua UART/SSH; RAM 128MB không chạy PassWall2)"
+        }
+      ]
+    },
+    {
+      "id": "zte-f8705-h6705",
+      "name": "ZTE ZXHN F8705 (ONT Wi-Fi 7) & H6705 (Mesh Wi-Fi 7)",
+      "vendor": "ZTE",
+      "type": "XGS-PON ONT / Mesh Wi-Fi 7",
+      "doc": "docs/devices/zte-f8705-h6705.md",
+      "revisions": [
+        {
+          "rev": "F8705 (ONT Wi-Fi 7 XGS-PON — gói GIGA 2026)",
+          "soc": "ZTE XGS-PON Wi-Fi 7 SoC",
+          "ram": "512 MB+ (tùy lô OEM)",
+          "flash": "256 MB SPI-NAND (tham khảo)",
+          "wifi": "Wi-Fi 7 BE3600 Dual-Band (MLO, 4096-QAM, WPA3)",
+          "ports": "1x XGS-PON + 1x LAN 2.5G + 3x LAN 1G + FXS + USB 2.0",
+          "openwrt_status": "Không hỗ trợ (SoC XGS-PON & OMCI đóng nguồn)",
+          "unlock_status": "Khuyến nghị chuyển Bridge Mode xuất PPPoE qua cổng 2.5G sang router OpenWrt",
+          "risk_level": "Cao nếu can thiệp flash (Giữ nguyên firmware quang OLT)"
+        },
+        {
+          "rev": "H6705 (Node Mesh Wi-Fi 7 BE3600)",
+          "soc": "ZTE Wi-Fi 7 Mesh SoC",
+          "ram": "512 MB (tùy lô OEM)",
+          "flash": "128 MB - 256 MB SPI-NAND",
+          "wifi": "Wi-Fi 7 BE3600 Dual-Band (MLO, WPA3)",
+          "ports": "1x 2.5G + 3x GbE + FXS + USB",
+          "openwrt_status": "Không hỗ trợ (Chưa có DTS / driver Wi-Fi 7 đóng)",
+          "unlock_status": "Dùng làm Mesh Wi-Fi 7 hoặc AP/Bridge có dây 2.5G backhaul",
+          "risk_level": "Cao nếu can thiệp flash"
+        }
+      ]
+    },
+    {
+      "id": "sdmc-npe3036gv",
+      "name": "SDMC NPE3036GV (ONT Quang Wi-Fi 6)",
+      "vendor": "SDMC (OEM cho Viettel)",
+      "type": "GPON / XGS-PON ONT Wi-Fi 6",
+      "doc": "docs/devices/sdmc-npe3036gv-vgp42x6.md",
+      "revisions": [
+        {
+          "rev": "NPE3036GV (GPON/XGS-PON AX3000)",
+          "soc": "SoC PON Wi-Fi 6 SDMC",
+          "ram": "256 MB - 512 MB (tùy lô)",
+          "flash": "128 MB - 256 MB",
+          "wifi": "AX3000 Wi-Fi 6 (2.4G 574 Mbps + 5G 2402 Mbps, WPA3)",
+          "ports": "1x GPON/XGS-PON SC/APC + 4x LAN GbE",
+          "openwrt_status": "Không hỗ trợ — KHÔNG flash ảnh NR3053 (khác hoàn toàn phần cứng quang)",
+          "unlock_status": "Khuyến nghị chuyển Bridge Mode nối sang router OpenWrt",
+          "risk_level": "Rất cao nếu nhầm với SDMC NR3053"
+        }
+      ]
+    },
+    {
+      "id": "viettel-vgp-42x6v1",
+      "name": "Viettel vGP-42X6V1 (ONT Quang Wi-Fi 6)",
+      "vendor": "Viettel OEM",
+      "type": "GPON ONT Wi-Fi 6 / EasyMesh",
+      "doc": "docs/devices/sdmc-npe3036gv-vgp42x6.md",
+      "revisions": [
+        {
+          "rev": "vGP-42X6V1 (EasyMesh Controller cặp với vAP-32X6V1)",
+          "soc": "SoC GPON Wi-Fi 6 OEM",
+          "ram": "256 MB - 512 MB",
+          "flash": "128 MB - 256 MB",
+          "wifi": "AX3000 Wi-Fi 6 Dual-Band (EasyMesh)",
+          "ports": "1x GPON SC/APC + 4x LAN GbE",
+          "openwrt_status": "Không hỗ trợ (Driver quang GPON OMCI đóng)",
+          "unlock_status": "Chạy Bridge Mode hoặc giữ làm ONT chính + ghép node 32X6",
+          "risk_level": "Cao nếu can thiệp flash (Mất LOID/GPON SN)"
         }
       ]
     },
@@ -56,8 +159,8 @@
           "flash": "256 MB SPI-NAND",
           "wifi": "AX3000 Wi-Fi 6 (MT7976 / mt76)",
           "ports": "1x WAN GbE + 2x LAN GbE",
-          "openwrt_status": "Thử nghiệm / Port cộng đồng (wmemcmp/h3601p)",
-          "unlock_status": "Cần kiểm tra đúng rev V9; có tool reboot tự động",
+          "openwrt_status": "Thử nghiệm / Port độc lập (wmemcmp/h3601p — không thuộc pipeline MTK/IPQ)",
+          "unlock_status": "Cần kiểm tra đúng rev V9; có tool reboot tự động & giải mã config ZTE",
           "risk_level": "Cao (Nhiều biến thể phần cứng giữa các lô)"
         },
         {
@@ -74,22 +177,73 @@
       ]
     },
     {
-      "id": "viettel-vap-120wd",
-      "name": "Viettel vAP-120WD (Home WiFi 5)",
-      "vendor": "Viettel OEM",
-      "type": "Access Point / Mesh Wi-Fi 5",
-      "doc": "docs/devices/viettel-vap-120wd.md",
+      "id": "zte-f6600p-f6601p",
+      "name": "ZTE ZXHN F6600P / F6601P (ONT Wi-Fi 6)",
+      "vendor": "ZTE",
+      "type": "GPON ONT Wi-Fi 6",
+      "doc": "docs/devices/zte-f670y-h196a.md",
       "revisions": [
         {
-          "rev": "MT7621AT (OEM FW vAP-1.82-230928)",
-          "soc": "MediaTek MT7621AT (Dual-core MIPS 880 MHz)",
-          "ram": "128 MB DDR3",
-          "flash": "128 MB SPI-NAND / NOR (kiểm tra MTD)",
-          "wifi": "AC1200 (MT7615DN: 2.4G 300 Mbps + 5G 867 Mbps)",
-          "ports": "1x WAN GbE + 2x LAN GbE",
-          "openwrt_status": "Có port cộng đồng & DTS (cuongpipe/120wd)",
-          "unlock_status": "Bật SSH offline bằng giải mã backup AES-256-CBC (vap120wd-openssh)",
-          "risk_level": "Trung bình (Nên backup factory.bin & bootloader.bin qua UART/SSH)"
+          "rev": "F6600P / F6601P (AX3000 GPON ONT EasyMesh)",
+          "soc": "ZTE GPON SoC Wi-Fi 6",
+          "ram": "256 MB - 512 MB",
+          "flash": "128 MB - 256 MB",
+          "wifi": "AX3000 Wi-Fi 6 Dual-Band (EasyMesh)",
+          "ports": "1x GPON SC/APC + 4x LAN GbE + FXS + USB",
+          "openwrt_status": "Không hỗ trợ (Mất GPON OMCI)",
+          "unlock_status": "Giải mã Type 6 config, trích GPONSN/GPONPWD, mở Factory Telnet (zte-f6600p-exporter, openrouterdesk)",
+          "risk_level": "Cao (Không nạp OpenWrt; chuyển Bridge Mode để tối ưu)"
+        }
+      ]
+    },
+    {
+      "id": "huawei-hg8145x6",
+      "name": "Huawei OptiXstar HG8145X6 / X6-10 / X6-12 (ONT Wi-Fi 6)",
+      "vendor": "Huawei",
+      "type": "GPON ONT Wi-Fi 6",
+      "doc": "docs/devices/huawei-hg8145x6-v5.md",
+      "revisions": [
+        {
+          "rev": "HG8145X6 / HG8145X6-10 / HG8145X6-12",
+          "soc": "HiSilicon GPON Wi-Fi 6 SoC",
+          "ram": "256 MB - 512 MB",
+          "flash": "128 MB - 256 MB",
+          "wifi": "AX3000 Wi-Fi 6 Dual-Band (Huawei Smart Mesh)",
+          "ports": "1x GPON SC/APC + 4x LAN GbE + FXS + USB 2.0",
+          "openwrt_status": "Không hỗ trợ (SoC HiSilicon GPON đóng nguồn)",
+          "unlock_status": "Giám sát chỉ-đọc qua Home Assistant / ontwatch; khuyến nghị Bridge Mode",
+          "risk_level": "Cao nếu can thiệp flash (Bảo toàn PLOAM/SN quang)"
+        }
+      ]
+    },
+    {
+      "id": "huawei-hg8145v5-wa8021v5",
+      "name": "Huawei EchoLife HG8145V5 & WA8021V5 (Wi-Fi 5)",
+      "vendor": "Huawei",
+      "type": "GPON ONT / Mesh Wi-Fi 5",
+      "doc": "docs/devices/huawei-hg8145x6-v5.md",
+      "revisions": [
+        {
+          "rev": "HG8145V5 / HG8145V5-20 (ONT GPON Wi-Fi 5)",
+          "soc": "HiSilicon Dual-core GPON SoC",
+          "ram": "128 MB - 256 MB",
+          "flash": "128 MB",
+          "wifi": "AC1200 Wi-Fi 5 Dual-Band",
+          "ports": "1x GPON SC/APC + 4x LAN GbE + FXS + USB",
+          "openwrt_status": "Không hỗ trợ (ONT quang đóng nguồn)",
+          "unlock_status": "Chuyển Bridge Mode kết hợp router OpenWrt phía sau",
+          "risk_level": "Cao nếu can thiệp flash"
+        },
+        {
+          "rev": "WA8021V5 (Home WiFi Mesh 5 Node)",
+          "soc": "HiSilicon Mesh SoC",
+          "ram": "128 MB",
+          "flash": "128 MB",
+          "wifi": "AC1200 Wi-Fi 5 Dual-Band",
+          "ports": "Cổng Ethernet Gigabit (hỗ trợ dây backhaul)",
+          "openwrt_status": "Không hỗ trợ (HiSilicon đóng nguồn)",
+          "unlock_status": "Giữ firmware gốc làm AP / Mesh phụ kéo dây",
+          "risk_level": "Cao nếu can thiệp flash"
         }
       ]
     },
@@ -115,9 +269,9 @@
     },
     {
       "id": "dasan-h646gm-v",
-      "name": "Viettel / DASAN (DZS) H646GM-V",
+      "name": "Viettel / DASAN (DZS) H646GM-V, H640W / H646W & W520ce",
       "vendor": "DASAN / DZS",
-      "type": "GPON ONT",
+      "type": "GPON ONT / Mesh Wi-Fi 5",
       "doc": "docs/devices/dasan-h646gm-v.md",
       "revisions": [
         {
@@ -130,37 +284,37 @@
           "openwrt_status": "Không hỗ trợ (ONT quang khóa OLT)",
           "unlock_status": "Giám sát chỉ-đọc qua HTTPS JSON API (viettel-dasan-exporter); nên dùng Bridge Mode",
           "risk_level": "Cao nếu can thiệp flash (Mất LOID/GPON SN sẽ mất kết nối OLT)"
+        },
+        {
+          "rev": "H640W / H646W (ONT cũ) & W520ce (Mesh Wi-Fi 5)",
+          "soc": "DASAN GPON / Mesh OEM",
+          "ram": "128 MB",
+          "flash": "64 MB - 128 MB",
+          "wifi": "Wi-Fi 4/5 Dual-Band (tùy mã)",
+          "ports": "1x GPON + 4x LAN GbE (H640W/H646W); Ethernet GbE (W520ce)",
+          "openwrt_status": "Không hỗ trợ",
+          "unlock_status": "Dùng Bridge Mode (ONT) hoặc AP phụ (W520ce)",
+          "risk_level": "Cao nếu can thiệp flash"
         }
       ]
     },
     {
       "id": "zte-f670y-f671y",
-      "name": "ZTE ZXHN F670Y / F671Y / F6600P",
+      "name": "ZTE ZXHN F670Y / F671Y / F670L (ONT Wi-Fi 5)",
       "vendor": "ZTE",
       "type": "GPON ONT / Home Gateway",
       "doc": "docs/devices/zte-f670y-h196a.md",
       "revisions": [
         {
-          "rev": "F670Y / F671Y (AC1200 GPON ONT)",
+          "rev": "F670Y / F671Y / F670L (AC1200 GPON ONT)",
           "soc": "Dual-core 880 MHz (ZTE/MediaTek GPON)",
           "ram": "256 MB - 512 MB (tùy lô OEM)",
           "flash": "128 MB - 256 MB",
           "wifi": "AC1200 Wi-Fi 5 (hỗ trợ EasyMesh với H196A)",
           "ports": "1x GPON + 4x LAN GbE",
           "openwrt_status": "Không hỗ trợ (Mất GPON OMCI)",
-          "unlock_status": "Hỗ trợ công cụ reboot từ xa (remote-reboot-modem-viettel) & Bridge Mode",
+          "unlock_status": "Giải mã config.bin (zte-config-utility), reboot từ xa (remote-reboot-modem-viettel) & Bridge Mode",
           "risk_level": "Cao (Không ghi đè firmware OpenWrt lên ONT chính)"
-        },
-        {
-          "rev": "F6600P (AX3000 GPON ONT - tham khảo ZTE)",
-          "soc": "ZTE GPON SoC Wi-Fi 6",
-          "ram": "256 MB - 512 MB",
-          "flash": "128 MB - 256 MB",
-          "wifi": "AX3000 Wi-Fi 6",
-          "ports": "1x GPON + 4x LAN GbE + FXS",
-          "openwrt_status": "Không hỗ trợ",
-          "unlock_status": "Giải mã Type 6 config, trích GPONSN/GPONPWD, mở Factory Telnet (zte-f6600p-exporter)",
-          "risk_level": "Cao (Kiểm tra phiên bản firmware trước khi giải mã)"
         }
       ]
     },

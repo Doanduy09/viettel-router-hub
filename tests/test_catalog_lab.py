@@ -93,11 +93,40 @@ class TestCatalogLab(unittest.TestCase):
                 }
             }
         }
-        updated = sync_github_stats.apply_graphql_results(sample_doc, mock_gql)
+        updated, changed = sync_github_stats.apply_graphql_results(sample_doc, mock_gql)
         self.assertEqual(updated, 1)
+        self.assertTrue(changed)
         self.assertEqual(sample_doc["repos"][0]["stars"], 42)
         self.assertEqual(sample_doc["repos"][0]["forks"], 9)
         self.assertEqual(sample_doc["repos"][0]["language"], "C")
+
+        updated_again, changed_again = sync_github_stats.apply_graphql_results(sample_doc, mock_gql)
+        self.assertEqual(updated_again, 1)
+        self.assertFalse(changed_again)
+
+    def test_rejects_doc_path_traversal(self) -> None:
+        dev_copy = copy.deepcopy(self.devices_doc)
+        dev_copy["devices"][0]["doc"] = "../README.md"
+        errors = catalog.validate_data(dev_copy, self.repos_doc, ROOT)
+        self.assertTrue(any("escapes repository root" in e for e in errors))
+
+    def test_rejects_non_string_device_name(self) -> None:
+        dev_copy = copy.deepcopy(self.devices_doc)
+        dev_copy["devices"][0]["name"] = 12345
+        errors = catalog.validate_data(dev_copy, self.repos_doc, ROOT)
+        self.assertTrue(any("must be a non-empty string" in e for e in errors))
+
+    def test_rejects_invalid_dts_url(self) -> None:
+        dev_copy = copy.deepcopy(self.devices_doc)
+        dev_copy["devices"][0]["dts_urls"] = ["http://insecure.example/test.dts"]
+        errors = catalog.validate_data(dev_copy, self.repos_doc, ROOT)
+        self.assertTrue(any("dts_urls" in e for e in errors))
+
+    def test_graphql_zero_updated_detected(self) -> None:
+        sample_doc = {"updated_at": "2026-01-01", "repos": [{"full_name": "a/b"}]}
+        updated, changed = sync_github_stats.apply_graphql_results(sample_doc, {"data": None})
+        self.assertEqual(updated, 0)
+        self.assertFalse(changed)
 
     def test_graphql_rejects_malformed_repo_name(self) -> None:
         with self.assertRaises(ValueError):
