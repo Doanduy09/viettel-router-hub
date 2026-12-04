@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-04",
+  "categories": [
+    {
+      "id": "firmware",
+      "title": "1. Firmware OpenWrt / ImmortalWrt / KeeneticOS & Bản dựng CI"
+    },
+    {
+      "id": "unlock",
+      "title": "2. Công cụ Unlock, Mở SSH/Telnet, Root & Giải mã Config"
+    },
+    {
+      "id": "automation",
+      "title": "3. Giám sát (Monitoring), DDNS, Reboot & Tự động hóa"
+    }
+  ],
+  "repos": [
+    {
+      "full_name": "Doanduy09/Duydoan-IPQ-MTK",
+      "url": "https://github.com/Doanduy09/Duydoan-IPQ-MTK",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053",
+        "MediaTek Filogic (MT7981)"
+      ],
+      "stars": 1,
+      "forks": 2,
+      "language": "C",
+      "pushed_at": "2026-12-04T00:41:05Z",
+      "archived": false,
+      "summary": "Hệ thống build ImmortalWrt 25.12 (Kernel 6.12 mt_wifi + HNAT/WED) & SNAPSHOT (Kernel 6.18 PPE HNAT/WED) của DOANDUY, hỗ trợ MediaTek MT7981 AX3000 (gồm Viettel NR3053), tích hợp LuCI Argon Tiếng Việt và luci-app-doanduy-modem."
+    },
+    {
+      "full_name": "diepkhoa/sdmc-nr3053-repo",
+      "url": "https://github.com/diepkhoa/sdmc-nr3053-repo",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053"
+      ],
+      "stars": 7,
+      "forks": 2,
+      "language": "N/A",
+      "pushed_at": "2026-11-30T11:24:20Z",
+      "archived": false,
+      "summary": "Build ImmortalWrt 25.12.x tự động hàng tuần, ổn định, không cá nhân hóa, hỗ trợ U-Boot web recovery (uboot-ubi-httpd), bảo toàn 1 WAN + 3 LAN & MAC gốc."
+    },
+    {
+      "full_name": "diepkhoa/sdmc-nr3053-kmods",
+      "url": "https://github.com/diepkhoa/sdmc-nr3053-kmods",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "N/A",
+      "pushed_at": "2026-11-26T21:08:29Z",
+      "archived": false,
+      "summary": "Kho gói kernel module (kmods) đồng bộ trực tiếp với bản dựng diepkhoa/sdmc-nr3053-repo."
+    },
+    {
+      "full_name": "wmemcmp/h3601p",
+      "url": "https://github.com/wmemcmp/h3601p",
+      "category": "firmware",
+      "models": [
+        "ZTE ZXHN H3601P V9"
+      ],
+      "stars": 4,
+      "forks": 0,
+      "language": "N/A",
+      "pushed_at": "2026-10-11T20:46:44Z",
+      "archived": false,
+      "summary": "Port OpenWrt độc lập, phân tích dump và tài liệu phần cứng chi tiết cho ZTE H3601P V9 (Sanechips ZX279128S, NPU, mt76 Wi-Fi 6)."
+    },
+    {
+      "full_name": "linhsayshii/keeneticos-nr3053",
+      "url": "https://github.com/linhsayshii/keeneticos-nr3053",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053"
+      ],
+      "stars": 3,
+      "forks": 3,
+      "language": "Python",
+      "pushed_at": "2026-10-20T03:41:54Z",
+      "archived": false,
+      "summary": "Port KeeneticOS (KN-3811) cho Viettel NR3053 (MT7981B, Dosilicon DS35Q2GBS SPI-NAND) kèm patch kernel, U-Boot, BL2 và script build."
+    },
+    {
+      "full_name": "kickats/nr3053-openwrt-ci-voz",
+      "url": "https://github.com/kickats/nr3053-openwrt-ci-voz",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053"
+      ],
+      "stars": 2,
+      "forks": 1,
+      "language": "CSS",
+      "pushed_at": "2026-11-16T13:37:34Z",
+      "archived": false,
+      "summary": "Kho CI biên dịch OpenWrt cho SDMC NR3053 của cộng đồng VOZ."
+    },
+    {
+      "full_name": "kreier/nr3053",
+      "url": "https://github.com/kreier/nr3053",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "pushed_at": "2026-11-27T21:01:13Z",
+      "archived": false,
+      "summary": "Tài liệu song ngữ Anh/Việt mổ xẻ phần cứng NR3053, bảng phân vùng MTD gốc (mtd0-mtd11), hướng dẫn flash/recovery OpenWrt 24.10, ImmortalWrt 25.12 và KeeneticOS."
+    },
+    {
+      "full_name": "CloudHoang/immortalwrt-mt798x-rebase",
+      "url": "https://github.com/CloudHoang/immortalwrt-mt798x-rebase",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053",
+        "Viettel 32X6"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "C",
+      "pushed_at": "2026-09-21T08:59:55Z",
+      "archived": false,
+      "summary": "Bản dựng ImmortalWrt 25.12 (sysupgrade.itb & initramfs-recovery.itb) đã kiểm thử cho Viettel 32X6 và SDMC NR3053."
+    },
+    {
+      "full_name": "ntd190502/nr3053-immortalwrt-clean",
+      "url": "https://github.com/ntd190502/nr3053-immortalwrt-clean",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "N/A",
+      "pushed_at": "2026-12-02T14:08:16Z",
+      "archived": false,
+      "summary": "Bản dựng ImmortalWrt 25.12 sạch (Kernel 6.12 + MTK SDK + Aurora + USB3 + 10MB RAM Log) cho Viettel NR3053."
+    },
+    {
+      "full_name": "TruongPhu027/nr3053-build",
+      "url": "https://github.com/TruongPhu027/nr3053-build",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "Shell",
+      "pushed_at": "2026-11-11T10:03:15Z",
+      "archived": false,
+      "summary": "Bản dựng ImmortalWrt cho Viettel NR3053 hỗ trợ mod phần cứng cổng USB, quạt tản nhiệt và I2C."
+    },
+    {
+      "full_name": "TiepPham0812/nr3053-fw",
+      "url": "https://github.com/TiepPham0812/nr3053-fw",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "Shell",
+      "pushed_at": "2026-10-07T01:20:00Z",
+      "archived": false,
+      "summary": "Firmware ImmortalWrt biên dịch cho SDMC NR3053 có kích hoạt hỗ trợ mod USB."
+    },
+    {
+      "full_name": "Lynx1032/nr3053_backup-openwrt",
+      "url": "https://github.com/Lynx1032/nr3053_backup-openwrt",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "N/A",
+      "pushed_at": "2026-04-05T03:58:20Z",
+      "archived": false,
+      "summary": "Lưu trữ cấu hình và bản dựng OpenWrt giữ nguyên layout phân vùng gốc của Viettel SDMC NR3053."
+    },
+    {
+      "full_name": "duyhien94k/Immortalwrt-SDMC-NR3053",
+      "url": "https://github.com/duyhien94k/Immortalwrt-SDMC-NR3053",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "N/A",
+      "pushed_at": "2026-12-02T16:28:21Z",
+      "archived": false,
+      "summary": "Kho biên dịch ImmortalWrt chuyên biệt cho Viettel SDMC NR3053 cập nhật thường xuyên."
+    },
+    {
+      "full_name": "capt4780/wiflow-fw-nr3053",
+      "url": "https://github.com/capt4780/wiflow-fw-nr3053",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "Shell",
+      "pushed_at": "2026-12-01T08:09:43Z",
+      "archived": false,
+      "summary": "Bản firmware WiFlow tùy biến xây dựng riêng cho phần cứng SDMC NR3053."
+    },
+    {
+      "full_name": "manhhaikd-dell/immortalwrt-Viettel-32x6-NEW",
+      "url": "https://github.com/manhhaikd-dell/immortalwrt-Viettel-32x6-NEW",
+      "category": "firmware",
+      "models": [
+        "Viettel 32X6"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "C",
+      "pushed_at": "2026-07-23T12:24:59Z",
+      "archived": false,
+      "summary": "Mã nguồn và cấu hình biên dịch ImmortalWrt dành riêng cho router Viettel 32X6."
+    },
+    {
+      "full_name": "cuongpipe/120wd",
+      "url": "https://github.com/cuongpipe/120wd",
+      "category": "firmware",
+      "models": [
+        "Viettel vAP-120WD"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "N/A",
+      "pushed_at": "2026-10-13T10:50:12Z",
+      "archived": false,
+      "summary": "Thông số phần cứng, DTS (mt7621_viettel_vap-120wd), bản đồ MTD, ảnh OpenWrt và hướng dẫn nạp qua UART TFTP cho Viettel vAP-120WD."
+    },
+    {
+      "full_name": "Tiendepchai/vap120wd-openssh",
+      "url": "https://github.com/Tiendepchai/vap120wd-openssh",
+      "category": "unlock",
+      "models": [
+        "Viettel vAP-120WD"
+      ],
+      "stars": 4,
+      "forks": 6,
+      "language": "JavaScript",
+      "pushed_at": "2026-11-24T19:19:18Z",
+      "archived": false,
+      "summary": "Công cụ offline giải mã file backup AES-256-CBC (OEM vAP-1.82-230928), kiểm tra MD5, patch bật SSH và mã hóa lại để nạp vào router vAP-120WD."
+    },
+    {
+      "full_name": "quytttb/nr3053-tools",
+      "url": "https://github.com/quytttb/nr3053-tools",
+      "category": "unlock",
+      "models": [
+        "SDMC NR3053"
+      ],
+      "stars": 2,
+      "forks": 2,
+      "language": "Python",
+      "pushed_at": "2026-08-10T14:55:05Z",
+      "archived": false,
+      "summary": "Bộ tiện ích host-side Python: unlock_nr3053.py (patch backup mở SSH/Telnet) và patch_factory_throughwall.py (tinh chỉnh phân vùng Factory tăng công suất Wi-Fi xuyên tường)."
+    },
+    {
+      "full_name": "EHVNArchive/unlock-421wd",
+      "url": "https://github.com/EHVNArchive/unlock-421wd",
+      "category": "unlock",
+      "models": [
+        "Viettel vG-421WD"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript",
+      "pushed_at": "2026-06-28T10:18:44Z",
+      "archived": true,
+      "summary": "Script mở Root shell, kích hoạt Telnet/SSH vĩnh viễn và vô hiệu hóa TR-069 (CWMP) / TMSClient (MQTT) trên GPON ONT Viettel vG-421WD (FW V2803241218)."
+    },
+    {
+      "full_name": "vevsvevs/zte-f6600p-exporter",
+      "url": "https://github.com/vevsvevs/zte-f6600p-exporter",
+      "category": "unlock",
+      "models": [
+        "ZTE ZXHN F6600P (tham khảo ZTE)"
+      ],
+      "stars": 4,
+      "forks": 0,
+      "language": "Python",
+      "pushed_at": "2026-11-22T05:55:08Z",
+      "archived": false,
+      "summary": "Giải mã cấu hình Type 6 của ZTE F6600P, trích xuất thông số quang (GPONSN, GPONPWD), mở Factory Telnet tạm thời và đóng gói lại XML."
+    },
+    {
+      "full_name": "longlong7211/AutoUpdateDNS",
+      "url": "https://github.com/longlong7211/AutoUpdateDNS",
+      "category": "automation",
+      "models": [
+        "Viettel ONT"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "language": "JavaScript",
+      "pushed_at": "2024-08-10T04:06:16Z",
+      "archived": false,
+      "summary": "Script Node.js đăng nhập modem ONT Viettel để lấy IP WAN công cộng và tự động cập nhật bản ghi Cloudflare DNS."
+    },
+    {
+      "full_name": "binhnlt/viettel-dasan-exporter",
+      "url": "https://github.com/binhnlt/viettel-dasan-exporter",
+      "category": "automation",
+      "models": [
+        "DASAN / DZS H646GM-V"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "pushed_at": "2026-11-13T09:44:24Z",
+      "archived": false,
+      "summary": "Prometheus exporter chỉ-đọc qua HTTPS JSON API cho Viettel H646GM-V: thu thập công suất quang Rx/Tx, nhiệt độ module quang, lưu lượng WAN/LAN/Wi-Fi và danh sách DHCP."
+    },
+    {
+      "full_name": "vulieumang/remote-reboot-modem-viettel",
+      "url": "https://github.com/vulieumang/remote-reboot-modem-viettel",
+      "category": "automation",
+      "models": [
+        "ZTE F670Y",
+        "ZTE F671Y"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "pushed_at": "2025-12-30T07:23:09Z",
+      "archived": false,
+      "summary": "Công cụ khởi động lại modem Viettel (F670Y, F671Y và dòng tương đương) 1-click hỗ trợ Chrome Extension, Node.js và PHP."
+    },
+    {
+      "full_name": "KotVnn/custom-ddns-vg-421wd-v2",
+      "url": "https://github.com/KotVnn/custom-ddns-vg-421wd-v2",
+      "category": "automation",
+      "models": [
+        "Viettel vG-421WD-V2"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript",
+      "pushed_at": "2026-03-02T07:14:05Z",
+      "archived": false,
+      "summary": "Ứng dụng Node.js / Docker theo dõi messages.log mỗi 3 giây qua HTTPS trên vG-421WD-V2 để phát hiện đổi IP PPP và cập nhật Cloudflare DDNS."
+    },
+    {
+      "full_name": "ShindouAris/portForwarding-auto-change--Viettel-router-only-",
+      "url": "https://github.com/ShindouAris/portForwarding-auto-change--Viettel-router-only-",
+      "category": "automation",
+      "models": [
+        "Viettel ONT (Web UI)"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "pushed_at": "2024-04-06T17:41:44Z",
+      "archived": false,
+      "summary": "Script Selenium tự động cập nhật rule Port Forwarding trên giao diện web router Viettel."
+    },
+    {
+      "full_name": "thuan2802826/router-ip-changer",
+      "url": "https://github.com/thuan2802826/router-ip-changer",
+      "category": "automation",
+      "models": [
+        "Router Viettel"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "N/A",
+      "pushed_at": "2026-11-08T13:59:24Z",
+      "archived": false,
+      "summary": "Ứng dụng Android đổi IP WAN router Viettel nhanh chỉ với 1 chạm."
+    },
+    {
+      "full_name": "2movn/Router-Manager",
+      "url": "https://github.com/2movn/Router-Manager",
+      "category": "automation",
+      "models": [
+        "Router Viettel / FPT / VNPT"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "N/A",
+      "pushed_at": "2026-06-18T12:12:33Z",
+      "archived": false,
+      "summary": "Công cụ quản lý xoay IP và tạo proxy dân cư hỗ trợ các dòng router nhà mạng Viettel, FPT, VNPT."
+    },
+    {
+      "full_name": "byGOG/ZTE-H3601P",
+      "url": "https://github.com/byGOG/ZTE-H3601P",
+      "category": "automation",
+      "models": [
+        "ZTE ZXHN H3601P"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "pushed_at": "2025-06-30T12:08:38Z",
+      "archived": false,
+      "summary": "Script Python tự động khởi động lại ZTE H3601P và kiểm tra trạng thái thay đổi IP WAN."
+    }
+  ]
+}

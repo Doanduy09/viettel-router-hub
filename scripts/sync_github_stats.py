@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+# [VERIFIED-GOLDEN: graphql-stats-sync | 2026-12-04 | DO NOT MODIFY UNLESS TARGETED]
+"""Sync live GitHub repository metadata (stars, forks, pushed_at, archived)
+into data/repos.json using a single batched GitHub GraphQL API request.
+
+Single responsibility: only updates data/repos.json (run scripts/catalog.py --render afterwards).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+REPOS_PATH = ROOT / "data" / "repos.json"
+GRAPHQL_URL = "https://api.github.com/graphql"
+HTTP_TIMEOUT_SECONDS = 15
+
+
+def build_graphql_query(repo_names: list[str]) -> str:
+    fields: list[str] = []
+    for idx, full_name in enumerate(repo_names):
+        if "/" not in full_name:
+            raise ValueError(f"Invalid repo full_name: {full_name}")
+        owner, name = full_name.split("/", 1)
+        safe_owner = owner.replace('"', "")
+        safe_name = name.replace('"', "")
+        fields.append(
+            f'  r{idx}: repository(owner: "{safe_owner}", name: "{safe_name}") {{ '
+            "stargazerCount forkCount pushedAt isArchived primaryLanguage { name } }"
+        )
+    return "query {\n" + "\n".join(fields) + "\n}"
+
+
+def fetch_graphql(query: str, token: str, timeout: int = HTTP_TIMEOUT_SECONDS) -> dict[str, Any]:
+    payload = json.dumps({"query": query}).encode("utf-8")
+    req = urllib.request.Request(
+        GRAPHQL_URL,
+        data=payload,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "Doanduy09-viettel-router-hub-sync/1.0",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode("utf-8")
+    return json.loads(raw)
+
+
+def apply_graphql_results(repos_doc: dict[str, Any], gql_response: dict[str, Any]) -> int:
+    data = gql_response.get("data") or {}
+    updated = 0
+    for idx, repo in enumerate(repos_doc.get("repos", [])):
+        node = data.get(f"r{idx}")
+        if not isinstance(node, dict):
+            continue
+        if isinstance(node.get("stargazerCount"), int):
+            repo["stars"] = node["stargazerCount"]
+        if isinstance(node.get("forkCount"), int):
+            repo["forks"] = node["forkCount"]
+        if isinstance(node.get("pushedAt"), str) and node["pushedAt"]:
+            repo["pushed_at"] = node["pushedAt"]
+        if isinstance(node.get("isArchived"), bool):
+            repo["archived"] = node["isArchived"]
+        lang_obj = node.get("primaryLanguage")
+        if isinstance(lang_obj, dict) and lang_obj.get("name"):
+            repo["language"] = str(lang_obj["name"])
+        updated += 1
+    if updated > 0:
+        repos_doc["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    return updated
+
+
+def main() -> int:
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not token:
+        print("[ERROR] GITHUB_TOKEN environment variable is required.", file=sys.stderr)
+        return 1
+
+    repos_doc = json.loads(REPOS_PATH.read_text(encoding="utf-8"))
+    repo_names = [r["full_name"] for r in repos_doc.get("repos", [])]
+    if not repo_names:
+        print("[ERROR] No repositories found in data/repos.json", file=sys.stderr)
+        return 1
+
+    query = build_graphql_query(repo_names)
+    try:
+        response = fetch_graphql(query, token)
+    except urllib.error.HTTPError as exc:
+        print(f"[ERROR] GitHub GraphQL HTTP {exc.code}: {exc.reason}", file=sys.stderr)
+        return 1
+    except (urllib.error.URLError, TimeoutError) as exc:
+        print(f"[ERROR] Network/timeout error querying GitHub GraphQL: {exc}", file=sys.stderr)
+        return 1
+
+    if response.get("errors"):
+        print(
+            f"[WARN] GraphQL returned partial errors ({len(response['errors'])}): "
+            f"{response['errors'][0].get('message', 'unknown')}",
+            file=sys.stderr,
+        )
+
+    updated = apply_graphql_results(repos_doc, response)
+    REPOS_PATH.write_text(
+        json.dumps(repos_doc, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    print(f"[OK] Synced {updated}/{len(repo_names)} repositories via 1 GraphQL request.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+# [/VERIFIED-GOLDEN]

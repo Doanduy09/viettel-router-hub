@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Lab-first automated verification suite for viettel-router-hub."""
+
+from __future__ import annotations
+
+import copy
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import catalog  # noqa: E402
+import sync_github_stats  # noqa: E402
+
+
+class TestCatalogLab(unittest.TestCase):
+    def setUp(self) -> None:
+        self.devices_doc = catalog.load_json(catalog.DEVICES_PATH)
+        self.repos_doc = catalog.load_json(catalog.REPOS_PATH)
+
+    def test_real_catalog_valid(self) -> None:
+        errors = catalog.validate_data(self.devices_doc, self.repos_doc, ROOT)
+        self.assertEqual(errors, [], f"Unexpected validation errors: {errors}")
+
+    def test_readme_in_sync(self) -> None:
+        readme_text = catalog.README_PATH.read_text(encoding="utf-8")
+        rendered = catalog.build_readme(readme_text, self.devices_doc, self.repos_doc)
+        self.assertEqual(
+            readme_text.replace("\r\n", "\n"),
+            rendered.replace("\r\n", "\n"),
+            "README.md drifted from data/*.json",
+        )
+
+    def test_rejects_duplicate_repo(self) -> None:
+        repos_copy = copy.deepcopy(self.repos_doc)
+        repos_copy["repos"].append(copy.deepcopy(repos_copy["repos"][0]))
+        errors = catalog.validate_data(self.devices_doc, repos_copy, ROOT)
+        self.assertTrue(any("duplicate full_name" in e for e in errors))
+
+    def test_rejects_missing_revisions(self) -> None:
+        dev_copy = copy.deepcopy(self.devices_doc)
+        dev_copy["devices"][0]["revisions"] = []
+        errors = catalog.validate_data(dev_copy, self.repos_doc, ROOT)
+        self.assertTrue(any("revisions" in e for e in errors))
+
+    def test_rejects_broken_doc_reference(self) -> None:
+        dev_copy = copy.deepcopy(self.devices_doc)
+        dev_copy["devices"][0]["doc"] = "docs/devices/nonexistent.md"
+        errors = catalog.validate_data(dev_copy, self.repos_doc, ROOT)
+        self.assertTrue(any("not found" in e for e in errors))
+
+    def test_rejects_mismatched_repo_url(self) -> None:
+        repos_copy = copy.deepcopy(self.repos_doc)
+        repos_copy["repos"][0]["url"] = "https://github.com/other/wrong"
+        errors = catalog.validate_data(self.devices_doc, repos_copy, ROOT)
+        self.assertTrue(any("does not match full_name" in e for e in errors))
+
+    def test_rejects_negative_stars(self) -> None:
+        repos_copy = copy.deepcopy(self.repos_doc)
+        repos_copy["repos"][0]["stars"] = -1
+        errors = catalog.validate_data(self.devices_doc, repos_copy, ROOT)
+        self.assertTrue(any("non-negative integer" in e for e in errors))
+
+    def test_graphql_query_builder_and_apply(self) -> None:
+        names = ["Doanduy09/Duydoan-IPQ-MTK", "diepkhoa/sdmc-nr3053-repo"]
+        q = sync_github_stats.build_graphql_query(names)
+        self.assertIn('r0: repository(owner: "Doanduy09", name: "Duydoan-IPQ-MTK")', q)
+        self.assertIn('r1: repository(owner: "diepkhoa", name: "sdmc-nr3053-repo")', q)
+
+        sample_doc = {
+            "updated_at": "2026-01-01",
+            "repos": [
+                {
+                    "full_name": "Doanduy09/Duydoan-IPQ-MTK",
+                    "stars": 0,
+                    "forks": 0,
+                    "pushed_at": "2026-01-01T00:00:00Z",
+                    "archived": False,
+                    "language": "N/A",
+                }
+            ],
+        }
+        mock_gql = {
+            "data": {
+                "r0": {
+                    "stargazerCount": 42,
+                    "forkCount": 9,
+                    "pushedAt": "2026-12-04T01:02:03Z",
+                    "isArchived": False,
+                    "primaryLanguage": {"name": "C"},
+                }
+            }
+        }
+        updated = sync_github_stats.apply_graphql_results(sample_doc, mock_gql)
+        self.assertEqual(updated, 1)
+        self.assertEqual(sample_doc["repos"][0]["stars"], 42)
+        self.assertEqual(sample_doc["repos"][0]["forks"], 9)
+        self.assertEqual(sample_doc["repos"][0]["language"], "C")
+
+    def test_graphql_rejects_malformed_repo_name(self) -> None:
+        with self.assertRaises(ValueError):
+            sync_github_stats.build_graphql_query(["invalid-no-slash"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,38 @@
+name: Validate Viettel Router Catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Static syntax check
+        run: |
+          python3 -m py_compile scripts/catalog.py scripts/sync_github_stats.py tests/test_catalog_lab.py
+
+      - name: Validate JSON catalog & README sync
+        run: |
+          python3 scripts/catalog.py --check
+
+      - name: Run Lab unit & edge-case tests
+        run: |
+          python3 -m unittest discover -s tests -v
