@@ -29,7 +29,7 @@
       "stars": 1,
       "forks": 2,
       "language": "C",
-      "pushed_at": "2026-12-04T05:27:00Z",
+      "pushed_at": "2026-12-04T06:12:17Z",
       "archived": false,
       "summary": "Hệ thống CI build đêm tự động ImmortalWrt 25.12 (K6.12 mt_wifi + HNAT/WED) & SNAPSHOT (K6.18 PPE HNAT/WED) của DOANDUY, hỗ trợ SDMC NR3053, Viettel 32X6, Viettel vAP-120WD (ramips-mt7621) cùng Xiaomi 3G/3 Pro, tích hợp LuCI Argon Tiếng Việt và luci-app-doanduy-modem."
     },
