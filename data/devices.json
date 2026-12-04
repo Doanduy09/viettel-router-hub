@@ -133,7 +133,7 @@
       "revisions": [
         {
           "rev": "vGP-42X6V1 (EasyMesh Controller cặp với vAP-32X6V1)",
-          "soc": "EcoNet EN7523 (ARMv7 Dual-core)",
+          "soc": "EcoNet EN7523 (Dual-core Cortex-A53, 32-bit armv7l)",
           "ram": "512 MiB",
           "flash": "128 MiB SPI-NAND",
           "wifi": "AX3000 Wi-Fi 6 Dual-Band (EasyMesh)",
