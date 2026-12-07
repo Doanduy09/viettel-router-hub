@@ -59,12 +59,12 @@ Xem hướng dẫn đầy đủ tại [`docs/SAFETY.md`](docs/SAFETY.md):
 
 | Kho lưu trữ | Dòng máy hỗ trợ | Sao | Ngôn ngữ | Cập nhật | Mô tả kỹ thuật |
 | :--- | :--- | :-: | :--- | :--- | :--- |
-| [`Doanduy09/Duydoan-IPQ-MTK`](https://github.com/Doanduy09/Duydoan-IPQ-MTK) | SDMC NR3053, Viettel 32X6, Viettel vAP-120WD, Xiaomi 3G / 3 Pro | 1 | C | 2026-12-04 | Hệ thống CI build đêm tự động ImmortalWrt 25.12 (K6.12 mt_wifi + HNAT/WED) & SNAPSHOT (K6.18 PPE HNAT/WED) của DOANDUY, hỗ trợ SDMC NR3053, Viettel 32X6, Viettel vAP-120WD (ramips-mt7621) cùng Xiaomi 3G/3 Pro, tích hợp LuCI Argon Tiếng Việt và luci-app-doanduy-modem. |
+| [`Doanduy09/Duydoan-IPQ-MTK`](https://github.com/Doanduy09/Duydoan-IPQ-MTK) | SDMC NR3053, Viettel 32X6, Viettel vAP-120WD, Xiaomi 3G / 3 Pro | 1 | C | 2026-12-07 | Hệ thống CI build đêm tự động ImmortalWrt 25.12 (K6.12 mt_wifi + HNAT/WED) & SNAPSHOT (K6.18 PPE HNAT/WED) của DOANDUY, hỗ trợ SDMC NR3053, Viettel 32X6, Viettel vAP-120WD (ramips-mt7621) cùng Xiaomi 3G/3 Pro, tích hợp LuCI Argon Tiếng Việt và luci-app-doanduy-modem. |
 | [`diepkhoa/sdmc-nr3053-repo`](https://github.com/diepkhoa/sdmc-nr3053-repo) | SDMC NR3053 | 7 | N/A | 2026-11-30 | Build ImmortalWrt 25.12.x tự động hàng tuần, ổn định, không cá nhân hóa, hỗ trợ U-Boot web recovery (uboot-ubi-httpd), bảo toàn 1 WAN + 3 LAN & MAC gốc. |
 | [`wmemcmp/h3601p`](https://github.com/wmemcmp/h3601p) | ZTE ZXHN H3601P V9 | 4 | N/A | 2026-10-11 | Port OpenWrt độc lập, phân tích dump và tài liệu phần cứng chi tiết cho ZTE H3601P V9 (Sanechips ZX279128S, NPU, mt76 Wi-Fi 6). |
 | [`linhsayshii/keeneticos-nr3053`](https://github.com/linhsayshii/keeneticos-nr3053) | SDMC NR3053 | 3 | Python | 2026-10-20 | Port KeeneticOS (KN-3811) cho Viettel NR3053 (MT7981B, Dosilicon DS35Q2GBS SPI-NAND) kèm patch kernel, U-Boot, BL2 và script build. |
-| [`kickats/nr3053-openwrt-ci-voz`](https://github.com/kickats/nr3053-openwrt-ci-voz) | SDMC NR3053 | 2 | CSS | 2026-11-16 | Kho CI biên dịch OpenWrt cho SDMC NR3053 của cộng đồng VOZ. |
-| [`duyhien94k/Immortalwrt-SDMC-NR3053`](https://github.com/duyhien94k/Immortalwrt-SDMC-NR3053) | SDMC NR3053 | 0 | N/A | 2026-12-02 | Kho biên dịch ImmortalWrt chuyên biệt cho Viettel SDMC NR3053 cập nhật thường xuyên. |
+| [`kickats/nr3053-openwrt-ci-voz`](https://github.com/kickats/nr3053-openwrt-ci-voz) | SDMC NR3053 | 2 | CSS | 2026-12-07 | Kho CI biên dịch OpenWrt cho SDMC NR3053 của cộng đồng VOZ. |
+| [`duyhien94k/Immortalwrt-SDMC-NR3053`](https://github.com/duyhien94k/Immortalwrt-SDMC-NR3053) | SDMC NR3053 | 0 | N/A | 2026-12-07 | Kho biên dịch ImmortalWrt chuyên biệt cho Viettel SDMC NR3053 cập nhật thường xuyên. |
 | [`ntd190502/nr3053-immortalwrt-clean`](https://github.com/ntd190502/nr3053-immortalwrt-clean) | SDMC NR3053 | 0 | N/A | 2026-12-02 | Bản dựng ImmortalWrt 25.12 sạch (Kernel 6.12 + MTK SDK + Aurora + USB3 + 10MB RAM Log) cho Viettel NR3053. |
 | [`capt4780/wiflow-fw-nr3053`](https://github.com/capt4780/wiflow-fw-nr3053) | SDMC NR3053 | 0 | Shell | 2026-12-01 | Bản firmware WiFlow tùy biến xây dựng riêng cho phần cứng SDMC NR3053. |
 | [`kreier/nr3053`](https://github.com/kreier/nr3053) | SDMC NR3053 | 0 | HTML | 2026-11-27 | Tài liệu song ngữ Anh/Việt mổ xẻ phần cứng NR3053, bảng phân vùng MTD gốc (mtd0-mtd11), hướng dẫn flash/recovery OpenWrt 24.10, ImmortalWrt 25.12 và KeeneticOS. |
@@ -81,7 +81,7 @@ Xem hướng dẫn đầy đủ tại [`docs/SAFETY.md`](docs/SAFETY.md):
 
 | Kho lưu trữ | Dòng máy hỗ trợ | Sao | Ngôn ngữ | Cập nhật | Mô tả kỹ thuật |
 | :--- | :--- | :-: | :--- | :--- | :--- |
-| [`mkst/zte-config-utility`](https://github.com/mkst/zte-config-utility) | ZTE ZXHN F670Y / F671Y / F670L, ZTE ZXHN H196A / H3601P | 525 | Python | 2026-10-23 | Bộ công cụ Python chuẩn cộng đồng giải mã/mã hóa file backup config.bin cho nhiều dòng router & GPON ONT ZTE ZXHN. |
+| [`mkst/zte-config-utility`](https://github.com/mkst/zte-config-utility) | ZTE ZXHN F670Y / F671Y / F670L, ZTE ZXHN H196A / H3601P | 526 | Python | 2026-10-23 | Bộ công cụ Python chuẩn cộng đồng giải mã/mã hóa file backup config.bin cho nhiều dòng router & GPON ONT ZTE ZXHN. |
 | [`Tiendepchai/vap120wd-openssh`](https://github.com/Tiendepchai/vap120wd-openssh) | Viettel vAP-120WD | 4 | JavaScript | 2026-11-24 | Công cụ offline giải mã file backup AES-256-CBC (OEM vAP-1.82-230928), kiểm tra MD5, patch bật SSH và mã hóa lại để nạp vào router vAP-120WD. |
 | [`vevsvevs/zte-f6600p-exporter`](https://github.com/vevsvevs/zte-f6600p-exporter) | ZTE ZXHN F6600P (tham khảo ZTE) | 4 | Python | 2026-11-22 | Giải mã cấu hình Type 6 của ZTE F6600P, trích xuất thông số quang (GPONSN, GPONPWD), mở Factory Telnet tạm thời và đóng gói lại XML. |
 | [`quytttb/nr3053-tools`](https://github.com/quytttb/nr3053-tools) | SDMC NR3053 | 2 | Python | 2026-08-10 | Bộ tiện ích host-side Python: unlock_nr3053.py (patch backup mở SSH/Telnet) và patch_factory_throughwall.py (tinh chỉnh phân vùng Factory tăng công suất Wi-Fi xuyên tường). |
@@ -91,7 +91,7 @@ Xem hướng dẫn đầy đủ tại [`docs/SAFETY.md`](docs/SAFETY.md):
 
 | Kho lưu trữ | Dòng máy hỗ trợ | Sao | Ngôn ngữ | Cập nhật | Mô tả kỹ thuật |
 | :--- | :--- | :-: | :--- | :--- | :--- |
-| [`Scydact/homeassistant-huawei-ont`](https://github.com/Scydact/homeassistant-huawei-ont) | Huawei HG8145X6-10 | 2 | N/A | 2025-07-13 | Tích hợp Home Assistant theo dõi thông số vận hành chỉ-đọc cho GPON ONT Huawei OptiXstar HG8145X6-10 và các dòng tương đương. |
+| [`Scydact/homeassistant-huawei-ont`](https://github.com/Scydact/homeassistant-huawei-ont) | Huawei HG8145X6-10 | 3 | N/A | 2025-07-13 | Tích hợp Home Assistant theo dõi thông số vận hành chỉ-đọc cho GPON ONT Huawei OptiXstar HG8145X6-10 và các dòng tương đương. |
 | [`longlong7211/AutoUpdateDNS`](https://github.com/longlong7211/AutoUpdateDNS) | Viettel ONT | 1 | JavaScript | 2024-08-10 | Script Node.js đăng nhập modem ONT Viettel để lấy IP WAN công cộng và tự động cập nhật bản ghi Cloudflare DNS. |
 | [`binhnlt/viettel-dasan-exporter`](https://github.com/binhnlt/viettel-dasan-exporter) | DASAN / DZS H646GM-V | 0 | Python | 2026-11-13 | Prometheus exporter chỉ-đọc qua HTTPS JSON API cho Viettel H646GM-V: thu thập công suất quang Rx/Tx, nhiệt độ module quang, lưu lượng WAN/LAN/Wi-Fi và danh sách DHCP. |
 | [`thuan2802826/router-ip-changer`](https://github.com/thuan2802826/router-ip-changer) | Router Viettel | 0 | N/A | 2026-11-08 | Ứng dụng Android đổi IP WAN router Viettel nhanh chỉ với 1 chạm. |
