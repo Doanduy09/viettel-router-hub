@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "updated_at": "2026-12-07",
+  "schema_version": 2,
+  "updated_at": "2026-12-12",
   "categories": [
     {
       "id": "firmware",
@@ -26,6 +26,11 @@
         "Viettel vAP-120WD",
         "Xiaomi 3G / 3 Pro"
       ],
+      "device_ids": [
+        "sdmc-nr3053",
+        "viettel-32x6",
+        "viettel-vap-120wd"
+      ],
       "stars": 1,
       "forks": 2,
       "language": "C",
@@ -39,6 +44,9 @@
       "category": "firmware",
       "models": [
         "SDMC NR3053"
+      ],
+      "device_ids": [
+        "sdmc-nr3053"
       ],
       "stars": 7,
       "forks": 2,
@@ -54,6 +62,9 @@
       "models": [
         "SDMC NR3053"
       ],
+      "device_ids": [
+        "sdmc-nr3053"
+      ],
       "stars": 0,
       "forks": 0,
       "language": "N/A",
@@ -67,6 +78,9 @@
       "category": "firmware",
       "models": [
         "ZTE ZXHN H3601P V9"
+      ],
+      "device_ids": [
+        "zte-h3601p"
       ],
       "stars": 4,
       "forks": 0,
@@ -82,6 +96,9 @@
       "models": [
         "SDMC NR3053"
       ],
+      "device_ids": [
+        "sdmc-nr3053"
+      ],
       "stars": 3,
       "forks": 3,
       "language": "Python",
@@ -96,6 +113,9 @@
       "models": [
         "SDMC NR3053"
       ],
+      "device_ids": [
+        "sdmc-nr3053"
+      ],
       "stars": 2,
       "forks": 1,
       "language": "CSS",
@@ -109,6 +129,9 @@
       "category": "firmware",
       "models": [
         "SDMC NR3053"
+      ],
+      "device_ids": [
+        "sdmc-nr3053"
       ],
       "stars": 0,
       "forks": 0,
@@ -125,6 +148,10 @@
         "SDMC NR3053",
         "Viettel 32X6"
       ],
+      "device_ids": [
+        "sdmc-nr3053",
+        "viettel-32x6"
+      ],
       "stars": 0,
       "forks": 0,
       "language": "C",
@@ -138,6 +165,9 @@
       "category": "firmware",
       "models": [
         "SDMC NR3053"
+      ],
+      "device_ids": [
+        "sdmc-nr3053"
       ],
       "stars": 0,
       "forks": 0,
@@ -153,6 +183,9 @@
       "models": [
         "SDMC NR3053"
       ],
+      "device_ids": [
+        "sdmc-nr3053"
+      ],
       "stars": 0,
       "forks": 0,
       "language": "Shell",
@@ -166,6 +199,9 @@
       "category": "firmware",
       "models": [
         "SDMC NR3053"
+      ],
+      "device_ids": [
+        "sdmc-nr3053"
       ],
       "stars": 0,
       "forks": 0,
@@ -181,6 +217,9 @@
       "models": [
         "SDMC NR3053"
       ],
+      "device_ids": [
+        "sdmc-nr3053"
+      ],
       "stars": 0,
       "forks": 0,
       "language": "N/A",
@@ -194,6 +233,9 @@
       "category": "firmware",
       "models": [
         "SDMC NR3053"
+      ],
+      "device_ids": [
+        "sdmc-nr3053"
       ],
       "stars": 0,
       "forks": 0,
@@ -209,6 +251,9 @@
       "models": [
         "SDMC NR3053"
       ],
+      "device_ids": [
+        "sdmc-nr3053"
+      ],
       "stars": 0,
       "forks": 0,
       "language": "Shell",
@@ -222,6 +267,9 @@
       "category": "firmware",
       "models": [
         "Viettel 32X6"
+      ],
+      "device_ids": [
+        "viettel-32x6"
       ],
       "stars": 0,
       "forks": 0,
@@ -237,6 +285,9 @@
       "models": [
         "Viettel vAP-120WD"
       ],
+      "device_ids": [
+        "viettel-vap-120wd"
+      ],
       "stars": 0,
       "forks": 0,
       "language": "N/A",
@@ -250,6 +301,9 @@
       "category": "firmware",
       "models": [
         "Viettel 32X6"
+      ],
+      "device_ids": [
+        "viettel-32x6"
       ],
       "stars": 0,
       "forks": 0,
@@ -266,6 +320,12 @@
         "ZTE ZXHN F670Y / F671Y / F670L",
         "ZTE ZXHN H196A / H3601P"
       ],
+      "device_ids": [
+        "zte-f670y-f671y",
+        "zte-h196a",
+        "zte-h3601p",
+        "zte-f608-f600w"
+      ],
       "stars": 526,
       "forks": 142,
       "language": "Python",
@@ -279,6 +339,9 @@
       "category": "unlock",
       "models": [
         "Viettel vAP-120WD"
+      ],
+      "device_ids": [
+        "viettel-vap-120wd"
       ],
       "stars": 4,
       "forks": 6,
@@ -294,6 +357,9 @@
       "models": [
         "SDMC NR3053"
       ],
+      "device_ids": [
+        "sdmc-nr3053"
+      ],
       "stars": 2,
       "forks": 2,
       "language": "Python",
@@ -307,6 +373,9 @@
       "category": "unlock",
       "models": [
         "Viettel vG-421WD"
+      ],
+      "device_ids": [
+        "viettel-vg-421wd"
       ],
       "stars": 0,
       "forks": 0,
@@ -322,6 +391,9 @@
       "models": [
         "ZTE ZXHN F6600P (tham khảo ZTE)"
       ],
+      "device_ids": [
+        "zte-f6600p-f6601p"
+      ],
       "stars": 4,
       "forks": 0,
       "language": "Python",
@@ -336,6 +408,9 @@
       "models": [
         "Viettel ONT"
       ],
+      "device_ids": [
+        "zte-f670y-f671y"
+      ],
       "stars": 1,
       "forks": 0,
       "language": "JavaScript",
@@ -349,6 +424,9 @@
       "category": "automation",
       "models": [
         "DASAN / DZS H646GM-V"
+      ],
+      "device_ids": [
+        "dasan-h646gm-v"
       ],
       "stars": 0,
       "forks": 0,
@@ -365,6 +443,9 @@
         "ZTE F670Y",
         "ZTE F671Y"
       ],
+      "device_ids": [
+        "zte-f670y-f671y"
+      ],
       "stars": 0,
       "forks": 0,
       "language": "HTML",
@@ -378,6 +459,9 @@
       "category": "automation",
       "models": [
         "Viettel vG-421WD-V2"
+      ],
+      "device_ids": [
+        "viettel-vg-421wd"
       ],
       "stars": 0,
       "forks": 0,
@@ -393,6 +477,9 @@
       "models": [
         "Viettel ONT (Web UI)"
       ],
+      "device_ids": [
+        "zte-f670y-f671y"
+      ],
       "stars": 0,
       "forks": 0,
       "language": "Python",
@@ -407,6 +494,7 @@
       "models": [
         "Router Viettel"
       ],
+      "device_ids": [],
       "stars": 0,
       "forks": 0,
       "language": "N/A",
@@ -421,6 +509,7 @@
       "models": [
         "Router Viettel / FPT / VNPT"
       ],
+      "device_ids": [],
       "stars": 0,
       "forks": 0,
       "language": "N/A",
@@ -434,6 +523,9 @@
       "category": "automation",
       "models": [
         "ZTE ZXHN H3601P"
+      ],
+      "device_ids": [
+        "zte-h3601p"
       ],
       "stars": 0,
       "forks": 0,
@@ -449,6 +541,9 @@
       "models": [
         "Huawei HG8145X6-10"
       ],
+      "device_ids": [
+        "huawei-hg8145x6"
+      ],
       "stars": 3,
       "forks": 0,
       "language": "N/A",
@@ -462,6 +557,9 @@
       "category": "automation",
       "models": [
         "Huawei HG8145X6"
+      ],
+      "device_ids": [
+        "huawei-hg8145x6"
       ],
       "stars": 0,
       "forks": 0,
@@ -477,12 +575,32 @@
       "models": [
         "ZTE ZXHN F6600P"
       ],
+      "device_ids": [
+        "zte-f6600p-f6601p"
+      ],
       "stars": 0,
       "forks": 0,
       "language": "TypeScript",
       "pushed_at": "2026-10-13T21:14:05Z",
       "archived": false,
       "summary": "Ứng dụng Windows local-first quản lý chỉ-đọc an toàn theo kiến trúc adapter, hỗ trợ đầu tiên cho ZTE F6600P."
+    },
+    {
+      "full_name": "realldz/econet-42x6-openwrt",
+      "url": "https://github.com/realldz/econet-42x6-openwrt",
+      "category": "firmware",
+      "models": [
+        "Viettel vGP-42X6V1"
+      ],
+      "device_ids": [
+        "viettel-vgp-42x6v1"
+      ],
+      "stars": 7,
+      "forks": 2,
+      "language": "Shell",
+      "pushed_at": "2026-10-20T19:00:37Z",
+      "archived": false,
+      "summary": "Port OpenWrt cộng đồng cho ONT Econet vGP-42X6V1 (Airoha EN7523): DTS, patch kernel và Image Builder. Ethernet/Wi-Fi thử nghiệm; đường quang GPON không hoạt động."
     }
   ]
 }

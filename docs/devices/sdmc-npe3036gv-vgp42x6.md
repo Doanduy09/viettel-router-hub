@@ -4,6 +4,8 @@
 > **KHÔNG NHẦM LẪN VỚI SDMC NR3053 HOẶC VIETTEL 32X6!**
 > **SDMC NPE3036GV** và **Viettel vGP-42X6V1** là **Modem quang ONT** (có cổng cáp quang GPON/XGS-PON), khác hoàn toàn với router thuần không cổng quang (`NR3053`, `32X6`). **Tuyệt đối không nạp ảnh OpenWrt/ImmortalWrt của NR3053/32X6 lên NPE3036GV hay vGP-42X6V1.**
 
+<a id="sdmc-npe3036gv"></a>
+
 ## 1. SDMC NPE3036GV (Modem ONT GPON/XGS-PON Wi-Fi 6 AX3000)
 
 - **Nhà sản xuất:** SDMC (OEM cho Viettel các gói NETVT / MESHVT / PRO)
@@ -11,6 +13,8 @@
 - **Wi-Fi:** **Wi-Fi 6 AX3000** (2.4 GHz ~574 Mbps + 5 GHz ~2402 Mbps), hỗ trợ MU-MIMO, OFDMA, WPA3
 - **Cổng mạng:** 4x LAN Gigabit (10/100/1000 Mbps) + cổng quang SC/APC (tùy phiên bản có FXS)
 - **OpenWrt:** **Không hỗ trợ** (driver quang OMCI độc quyền)
+
+<a id="viettel-vgp-42x6v1"></a>
 
 ## 2. Viettel vGP-42X6V1 (Modem ONT GPON Wi-Fi 6 EasyMesh)
 
