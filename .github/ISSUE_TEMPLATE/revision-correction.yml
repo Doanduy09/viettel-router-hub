@@ -1,0 +1,44 @@
+name: Sai revision / sai offset
+description: Báo một thông số, profile hoặc offset không khớp nguồn bạn đang cầm.
+title: "revision: "
+body:
+  - type: input
+    id: device_id
+    attributes:
+      label: Device id
+      description: Giá trị `id` trong data/devices.json, ví dụ viettel-32x6.
+      placeholder: viettel-32x6
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Revision
+      description: Tên revision trên bảng, hoặc để trống nếu cả dòng máy sai.
+    validations:
+      required: false
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Nguồn bạn đang đối chiếu
+      options:
+        - DTS
+        - Bootlog / UART
+        - Trang hoặc kho công khai
+        - Nhãn phần cứng / đo trên máy
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Chỗ sai và giá trị đúng
+      description: Ghi field (soc, ram, flash, offset, profile) và giá trị bạn thấy. Không dán dump Factory hay firmware.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link nguồn
+      description: URL DTS, bootlog đã công bố, hoặc trang phần cứng. Bỏ trống nếu nguồn là nhãn trên máy của bạn.
+    validations:
+      required: false

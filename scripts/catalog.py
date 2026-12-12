@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# [VERIFIED-GOLDEN: catalog-ssot-engine | 2026-12-04 | DO NOT MODIFY UNLESS TARGETED]
 """Single-source-of-truth validator and README renderer for viettel-router-hub."""
 
 from __future__ import annotations
@@ -23,6 +22,12 @@ DEVICES_START = "<!-- DEVICES_TABLE_START -->"
 DEVICES_END = "<!-- DEVICES_TABLE_END -->"
 REPOS_START = "<!-- REPOS_TABLE_START -->"
 REPOS_END = "<!-- REPOS_TABLE_END -->"
+COUNTS_START = "<!-- CATALOG_COUNTS_START -->"
+COUNTS_END = "<!-- CATALOG_COUNTS_END -->"
+BUILDS_START = "<!-- BUILDS_TABLE_START -->"
+BUILDS_END = "<!-- BUILDS_TABLE_END -->"
+
+SCHEMA_VERSION = 2
 
 REQUIRED_DEVICE_FIELDS = ("id", "name", "vendor", "type", "doc", "revisions")
 REQUIRED_REVISION_FIELDS = (
@@ -35,12 +40,15 @@ REQUIRED_REVISION_FIELDS = (
     "openwrt_status",
     "unlock_status",
     "risk_level",
+    "evidence",
+    "verified_at",
 )
 REQUIRED_REPO_FIELDS = (
     "full_name",
     "url",
     "category",
     "models",
+    "device_ids",
     "stars",
     "forks",
     "language",
@@ -48,9 +56,25 @@ REQUIRED_REPO_FIELDS = (
     "archived",
     "summary",
 )
+REQUIRED_BUILD_FIELDS = ("label", "repo", "ref", "profile", "artifact", "url")
+EVIDENCE_LEVELS = ("dts", "bootlog", "vendor", "estimate")
+EVIDENCE_LABELS = {
+    "dts": "DTS",
+    "bootlog": "Bootlog",
+    "vendor": "Nguồn công khai",
+    "estimate": "Ước lượng",
+}
+
 GITHUB_URL_RE = re.compile(r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 HTTPS_URL_RE = re.compile(r"^https://[^\s\"'<>]+$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+FRAGMENT_RE = re.compile(r"^[a-z0-9-]+$")
+SHA256_RE = re.compile(r"^[a-f0-9]{64}$")
+UNCERTAINTY_RE = re.compile(
+    r"tùy|tham khảo|ước|chưa rõ|đời cũ|thay đổi|xác minh|kiểm tra|hoặc|\+|~|–|—|\s-\s|\d+\s*-\s*\d+",
+    re.IGNORECASE,
+)
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -75,6 +99,25 @@ def is_valid_utc_timestamp(ts: str) -> bool:
         return False
 
 
+def is_valid_day(day: str) -> bool:
+    if not DAY_RE.match(day):
+        return False
+    try:
+        datetime.strptime(day, "%Y-%m-%d")
+        return True
+    except ValueError:
+        return False
+
+
+def split_doc_ref(doc_rel: str) -> tuple[str, str | None]:
+    if doc_rel.count("#") > 1:
+        raise ValueError("multiple fragments")
+    if "#" not in doc_rel:
+        return doc_rel, None
+    path, fragment = doc_rel.split("#", 1)
+    return path, fragment
+
+
 def atomic_write_text(path: Path, text: str) -> None:
     fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), prefix=f".{path.name}.", suffix=".tmp")
     tmp_path = Path(tmp_name)
@@ -87,22 +130,44 @@ def atomic_write_text(path: Path, text: str) -> None:
         raise
 
 
+def _known_repo_names(repos_doc: dict[str, Any]) -> set[str]:
+    names: set[str] = set()
+    repos = repos_doc.get("repos")
+    if not isinstance(repos, list):
+        return names
+    for repo in repos:
+        if isinstance(repo, dict) and isinstance(repo.get("full_name"), str):
+            names.add(repo["full_name"])
+    return names
+
+
+def _spec_has_uncertainty(rev: dict[str, Any]) -> bool:
+    blob = " ".join(str(rev.get(field) or "") for field in ("soc", "ram", "flash"))
+    return UNCERTAINTY_RE.search(blob) is not None
+
+
 def validate_data(
     devices_doc: dict[str, Any], repos_doc: dict[str, Any], root: Path = ROOT
 ) -> list[str]:
     errors: list[str] = []
 
-    if devices_doc.get("schema_version") != 1:
-        errors.append(f"data/devices.json: unsupported schema_version '{devices_doc.get('schema_version')}'")
-    if repos_doc.get("schema_version") != 1:
-        errors.append(f"data/repos.json: unsupported schema_version '{repos_doc.get('schema_version')}'")
+    if devices_doc.get("schema_version") != SCHEMA_VERSION:
+        errors.append(
+            f"data/devices.json: unsupported schema_version '{devices_doc.get('schema_version')}'"
+        )
+    if repos_doc.get("schema_version") != SCHEMA_VERSION:
+        errors.append(
+            f"data/repos.json: unsupported schema_version '{repos_doc.get('schema_version')}'"
+        )
 
+    known_repos = _known_repo_names(repos_doc)
     devices = devices_doc.get("devices")
     if not isinstance(devices, list) or not devices:
         errors.append("data/devices.json: 'devices' must be a non-empty list")
         return errors
 
     seen_device_ids: set[str] = set()
+    docs_by_path: dict[str, list[tuple[str, str | None]]] = {}
     for idx, dev in enumerate(devices):
         prefix = f"data/devices.json: devices[{idx}]"
         if not isinstance(dev, dict):
@@ -122,32 +187,109 @@ def validate_data(
             seen_device_ids.add(dev_id)
 
         doc_rel = dev.get("doc")
+        fragment: str | None = None
         if isinstance(doc_rel, str) and doc_rel.strip():
-            root_resolved = root.resolve()
-            doc_path = (root / doc_rel).resolve()
-            if not doc_path.is_relative_to(root_resolved):
-                errors.append(f"{prefix} doc path escapes repository root: {doc_rel}")
-            elif not doc_path.is_file():
-                errors.append(f"{prefix} referenced doc not found: {doc_rel}")
+            if doc_rel.count("#") > 1:
+                errors.append(f"{prefix} doc has more than one fragment: {doc_rel}")
+            else:
+                doc_path_rel, fragment = split_doc_ref(doc_rel)
+                if fragment is not None and not FRAGMENT_RE.match(fragment):
+                    errors.append(f"{prefix} doc fragment must match {FRAGMENT_RE.pattern}")
+                root_resolved = root.resolve()
+                doc_path = (root / doc_path_rel).resolve()
+                if not doc_path.is_relative_to(root_resolved):
+                    errors.append(f"{prefix} doc path escapes repository root: {doc_rel}")
+                elif not doc_path.is_file():
+                    errors.append(f"{prefix} referenced doc not found: {doc_rel}")
+                elif fragment and f'id="{fragment}"' not in doc_path.read_text(encoding="utf-8"):
+                    errors.append(f"{prefix} doc fragment not found in file: #{fragment}")
+                else:
+                    docs_by_path.setdefault(doc_path_rel, []).append((str(dev_id), fragment))
 
         dts_urls = dev.get("dts_urls")
-        if dts_urls is not None:
-            if not isinstance(dts_urls, list) or not dts_urls or not all(
-                isinstance(u, str) and HTTPS_URL_RE.match(u) for u in dts_urls
-            ):
-                errors.append(f"{prefix} 'dts_urls' must be a non-empty list of https URLs")
+        dts_ok = (
+            isinstance(dts_urls, list)
+            and bool(dts_urls)
+            and all(isinstance(u, str) and HTTPS_URL_RE.match(u) for u in dts_urls)
+        )
+        if dts_urls is not None and not dts_ok:
+            errors.append(f"{prefix} 'dts_urls' must be a non-empty list of https URLs")
 
+        needs_dts = False
         revisions = dev.get("revisions")
         if not isinstance(revisions, list) or not revisions:
             errors.append(f"{prefix} 'revisions' must be a non-empty list")
         else:
             for ridx, rev in enumerate(revisions):
+                rprefix = f"{prefix}.revisions[{ridx}]"
                 if not isinstance(rev, dict):
-                    errors.append(f"{prefix}.revisions[{ridx}] must be an object")
+                    errors.append(f"{rprefix} must be an object")
                     continue
                 for rfield in REQUIRED_REVISION_FIELDS:
                     if rfield not in rev or not isinstance(rev[rfield], str) or not rev[rfield].strip():
-                        errors.append(f"{prefix}.revisions[{ridx}] missing/empty '{rfield}'")
+                        errors.append(f"{rprefix} missing/empty '{rfield}'")
+                evidence = rev.get("evidence")
+                if evidence not in EVIDENCE_LEVELS:
+                    if evidence is not None:
+                        errors.append(f"{rprefix} unknown evidence '{evidence}'")
+                elif evidence == "dts":
+                    needs_dts = True
+                elif evidence in ("vendor", "bootlog"):
+                    source = rev.get("source_url")
+                    if not isinstance(source, str) or not HTTPS_URL_RE.match(source):
+                        errors.append(f"{rprefix} evidence '{evidence}' requires an https source_url")
+                elif evidence == "estimate" and not _spec_has_uncertainty(rev):
+                    errors.append(
+                        f"{rprefix} evidence 'estimate' requires an uncertainty marker "
+                        "in soc, ram, or flash"
+                    )
+                verified_at = rev.get("verified_at")
+                if isinstance(verified_at, str) and verified_at.strip() and not is_valid_day(verified_at):
+                    errors.append(f"{rprefix} invalid verified_at '{verified_at}'")
+
+        if needs_dts and not dts_ok:
+            errors.append(f"{prefix} evidence 'dts' requires a non-empty https dts_urls list")
+
+        builds = dev.get("builds")
+        if builds is not None:
+            if not isinstance(builds, list) or not builds:
+                errors.append(f"{prefix} 'builds' must be a non-empty list when present")
+            else:
+                for bidx, build in enumerate(builds):
+                    bprefix = f"{prefix}.builds[{bidx}]"
+                    if not isinstance(build, dict):
+                        errors.append(f"{bprefix} must be an object")
+                        continue
+                    for bfield in REQUIRED_BUILD_FIELDS:
+                        val = build.get(bfield)
+                        if not isinstance(val, str) or not val.strip():
+                            errors.append(f"{bprefix} missing/empty '{bfield}'")
+                    repo_name = build.get("repo")
+                    if isinstance(repo_name, str) and repo_name not in known_repos:
+                        errors.append(f"{bprefix} repo '{repo_name}' is not listed in data/repos.json")
+                    url = build.get("url")
+                    if isinstance(url, str) and url.strip() and not HTTPS_URL_RE.match(url):
+                        errors.append(f"{bprefix} url must be https")
+                    elif (
+                        isinstance(url, str)
+                        and isinstance(repo_name, str)
+                        and repo_name not in url
+                    ):
+                        errors.append(f"{bprefix} url must point at repo '{repo_name}'")
+                    sha = build.get("sha256")
+                    if sha is not None and (not isinstance(sha, str) or not SHA256_RE.match(sha)):
+                        errors.append(f"{bprefix} sha256 must be 64 lowercase hex characters")
+
+    for doc_path_rel, items in docs_by_path.items():
+        if len(items) < 2:
+            continue
+        fragments = [fragment for _, fragment in items]
+        if any(fragment is None for fragment in fragments):
+            errors.append(
+                f"{doc_path_rel} is shared by multiple devices; each doc must use a #fragment"
+            )
+        if len(fragments) != len(set(fragments)):
+            errors.append(f"{doc_path_rel} has duplicate doc fragments")
 
     categories = repos_doc.get("categories")
     if not isinstance(categories, list) or not categories:
@@ -216,6 +358,21 @@ def validate_data(
         if not isinstance(models, list) or not models or not all(isinstance(m, str) and m.strip() for m in models):
             errors.append(f"{prefix} 'models' must be a non-empty list of strings")
 
+        device_ids = repo.get("device_ids")
+        if device_ids is not None and not isinstance(device_ids, list):
+            errors.append(f"{prefix} 'device_ids' must be a list of device ids")
+        elif isinstance(device_ids, list):
+            seen_links: set[str] = set()
+            for didx, device_id in enumerate(device_ids):
+                if not isinstance(device_id, str) or not device_id.strip():
+                    errors.append(f"{prefix}.device_ids[{didx}] must be a non-empty string")
+                    continue
+                if device_id not in seen_device_ids:
+                    errors.append(f"{prefix} unknown device_id '{device_id}'")
+                if device_id in seen_links:
+                    errors.append(f"{prefix} duplicate device_id '{device_id}'")
+                seen_links.add(device_id)
+
         for int_field in ("stars", "forks"):
             val = repo.get(int_field)
             if not isinstance(val, int) or isinstance(val, bool) or val < 0:
@@ -231,27 +388,65 @@ def validate_data(
     return errors
 
 
+def evidence_cell(rev: dict[str, Any]) -> str:
+    label = EVIDENCE_LABELS.get(rev["evidence"], rev["evidence"])
+    return f"{label} · {rev['verified_at']}"
+
+
+def render_counts(devices_doc: dict[str, Any], repos_doc: dict[str, Any]) -> str:
+    n_devices = len(devices_doc["devices"])
+    n_revisions = sum(len(dev["revisions"]) for dev in devices_doc["devices"])
+    n_repos = len(repos_doc["repos"])
+    return f"{n_devices} dòng thiết bị ({n_revisions} revision) và {n_repos} kho GitHub"
+
+
 def render_devices_table(devices_doc: dict[str, Any]) -> str:
     lines = [
-        "| Thiết bị | Phiên bản phần cứng (Revision) | SoC / Chipset | RAM / Flash | Wi-Fi & Cổng | Trạng thái OpenWrt / Unlock | Mức rủi ro |",
-        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+        "| Thiết bị | Phiên bản phần cứng (Revision) | Bằng chứng | SoC / Chipset | RAM / Flash | Wi-Fi & Cổng | Trạng thái OpenWrt / Unlock | Mức rủi ro |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     for dev in devices_doc["devices"]:
         dev_link = f"[**{escape_cell(dev['name'])}**]({dev['doc']})"
         dts_urls = dev.get("dts_urls") or []
-        dts_links = " · ".join(
-            f"[DTS {i + 1}]({u})" for i, u in enumerate(dts_urls)
-        )
+        dts_links = " · ".join(f"[DTS {i + 1}]({u})" for i, u in enumerate(dts_urls))
         for rev in dev["revisions"]:
             ram_flash = f"{escape_cell(rev['ram'])} / {escape_cell(rev['flash'])}"
             wifi_ports = f"{escape_cell(rev['wifi'])}; {escape_cell(rev['ports'])}"
-            status = f"**OpenWrt:** {escape_cell(rev['openwrt_status'])}<br>**Unlock:** {escape_cell(rev['unlock_status'])}"
+            status = (
+                f"**OpenWrt:** {escape_cell(rev['openwrt_status'])}<br>"
+                f"**Unlock:** {escape_cell(rev['unlock_status'])}"
+            )
             if dts_links:
                 status += f"<br>**DTS:** {dts_links}"
             lines.append(
-                f"| {dev_link} | {escape_cell(rev['rev'])} | {escape_cell(rev['soc'])} | "
-                f"{ram_flash} | {wifi_ports} | {status} | {escape_cell(rev['risk_level'])} |"
+                f"| {dev_link} | {escape_cell(rev['rev'])} | {escape_cell(evidence_cell(rev))} | "
+                f"{escape_cell(rev['soc'])} | {ram_flash} | {wifi_ports} | {status} | "
+                f"{escape_cell(rev['risk_level'])} |"
             )
+    return "\n".join(lines)
+
+
+def render_builds_table(devices_doc: dict[str, Any]) -> str:
+    lines = [
+        "| Thiết bị | Bản build | Profile | Artifact | Ref | Checksum |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    found = False
+    for dev in devices_doc["devices"]:
+        builds = dev.get("builds") or []
+        if not builds:
+            continue
+        dev_link = f"[{escape_cell(dev['name'])}]({dev['doc']})"
+        for build in builds:
+            found = True
+            checksum = build.get("sha256") or "chưa gắn trong hub"
+            lines.append(
+                f"| {dev_link} | [{escape_cell(build['label'])}]({build['url']}) | "
+                f"`{escape_cell(build['profile'])}` | `{escape_cell(build['artifact'])}` | "
+                f"`{escape_cell(build['ref'])}` | {escape_cell(checksum)} |"
+            )
+    if not found:
+        return "_Chưa có bản build nào được gắn profile._"
     return "\n".join(lines)
 
 
@@ -268,17 +463,17 @@ def render_repos_sections(repos_doc: dict[str, Any]) -> str:
         lines = [
             f"### {escape_cell(cat['title'])}",
             "",
-            "| Kho lưu trữ | Dòng máy hỗ trợ | Sao | Ngôn ngữ | Cập nhật | Mô tả kỹ thuật |",
+            "| Kho lưu trữ | Dòng máy hỗ trợ | Sao / Fork | Ngôn ngữ | Cập nhật | Mô tả kỹ thuật |",
             "| :--- | :--- | :-: | :--- | :--- | :--- |",
         ]
-        for r in cat_repos:
-            archived_tag = " *(Archived)*" if r["archived"] else ""
-            repo_link = f"[`{escape_cell(r['full_name'])}`]({r['url']}){archived_tag}"
-            models_str = ", ".join(escape_cell(m) for m in r["models"])
-            updated_date = r["pushed_at"][:10]
+        for repo in cat_repos:
+            archived_tag = " *(Archived)*" if repo["archived"] else ""
+            repo_link = f"[`{escape_cell(repo['full_name'])}`]({repo['url']}){archived_tag}"
+            models_str = ", ".join(escape_cell(m) for m in repo["models"])
+            updated_date = repo["pushed_at"][:10]
             lines.append(
-                f"| {repo_link} | {models_str} | {r['stars']} | {escape_cell(r['language'])} | "
-                f"{updated_date} | {escape_cell(r['summary'])} |"
+                f"| {repo_link} | {models_str} | {repo['stars']} / {repo['forks']} | "
+                f"{escape_cell(repo['language'])} | {updated_date} | {escape_cell(repo['summary'])} |"
             )
         sections.append("\n".join(lines))
     return "\n\n".join(sections)
@@ -298,7 +493,13 @@ def replace_block(content: str, start_marker: str, end_marker: str, body: str) -
 
 def build_readme(readme_text: str, devices_doc: dict[str, Any], repos_doc: dict[str, Any]) -> str:
     rendered = replace_block(
-        readme_text, DEVICES_START, DEVICES_END, render_devices_table(devices_doc)
+        readme_text, COUNTS_START, COUNTS_END, render_counts(devices_doc, repos_doc)
+    )
+    rendered = replace_block(
+        rendered, DEVICES_START, DEVICES_END, render_devices_table(devices_doc)
+    )
+    rendered = replace_block(
+        rendered, BUILDS_START, BUILDS_END, render_builds_table(devices_doc)
     )
     rendered = replace_block(
         rendered, REPOS_START, REPOS_END, render_repos_sections(repos_doc)
@@ -359,4 +560,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-# [/VERIFIED-GOLDEN]

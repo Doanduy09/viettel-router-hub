@@ -1,5 +1,7 @@
 # Hồ Sơ Kỹ Thuật: ZTE ZXHN F670Y / F671Y / F670L, F6600P / F6601P / F6600M & H196A
 
+<a id="zte-f6600p-f6601p"></a>
+
 ## 1. Dòng GPON ONT Wi-Fi 6: ZTE ZXHN F6600P, F6601P & F6600M
 
 - **Đặc điểm:** Modem quang GPON Wi-Fi 6 **AX3000** phổ biến trên các gói NETVT / MESHVT của Viettel (`F6600M` là biến thể Mesh cùng họ `F6600P/F6601P`), hỗ trợ EasyMesh làm Controller cho hệ thống Mesh Wi-Fi 6 (diện tích lớn >300m²).
@@ -11,6 +13,8 @@
 
 ---
 
+<a id="zte-f670y-f671y"></a>
+
 ## 2. Dòng GPON ONT Wi-Fi 5: ZTE ZXHN F670Y, F671Y & F670L
 
 - **Đặc điểm:** Modem quang GPON Wi-Fi 5 AC1200 phổ biến thế hệ trước; `F670Y`/`F671Y` hỗ trợ EasyMesh khi ghép cặp với node ZTE H196A.
@@ -21,6 +25,8 @@
   - **Tự động cập nhật Cloudflare DDNS & Port Forwarding trên ONT Viettel:** [`longlong7211/AutoUpdateDNS`](https://github.com/longlong7211/AutoUpdateDNS), [`ShindouAris/portForwarding-auto-change--Viettel-router-only-`](https://github.com/ShindouAris/portForwarding-auto-change--Viettel-router-only-).
 
 ---
+
+<a id="zte-h196a"></a>
 
 ## 3. Dòng Mesh Wi-Fi 5: ZTE ZXHN H196A (Home WiFi 5)
 

@@ -93,16 +93,20 @@ class TestCatalogLab(unittest.TestCase):
                 }
             }
         }
-        updated, changed = sync_github_stats.apply_graphql_results(sample_doc, mock_gql)
+        updated, changed, missing = sync_github_stats.apply_graphql_results(sample_doc, mock_gql)
         self.assertEqual(updated, 1)
         self.assertTrue(changed)
+        self.assertEqual(missing, [])
         self.assertEqual(sample_doc["repos"][0]["stars"], 42)
         self.assertEqual(sample_doc["repos"][0]["forks"], 9)
         self.assertEqual(sample_doc["repos"][0]["language"], "C")
 
-        updated_again, changed_again = sync_github_stats.apply_graphql_results(sample_doc, mock_gql)
+        updated_again, changed_again, missing_again = sync_github_stats.apply_graphql_results(
+            sample_doc, mock_gql
+        )
         self.assertEqual(updated_again, 1)
         self.assertFalse(changed_again)
+        self.assertEqual(missing_again, [])
 
     def test_rejects_doc_path_traversal(self) -> None:
         dev_copy = copy.deepcopy(self.devices_doc)
@@ -124,9 +128,10 @@ class TestCatalogLab(unittest.TestCase):
 
     def test_graphql_zero_updated_detected(self) -> None:
         sample_doc = {"updated_at": "2026-01-01", "repos": [{"full_name": "a/b"}]}
-        updated, changed = sync_github_stats.apply_graphql_results(sample_doc, {"data": None})
+        updated, changed, missing = sync_github_stats.apply_graphql_results(sample_doc, {"data": None})
         self.assertEqual(updated, 0)
         self.assertFalse(changed)
+        self.assertEqual(missing, ["a/b"])
 
     def test_graphql_rejects_malformed_repo_name(self) -> None:
         with self.assertRaises(ValueError):
@@ -140,7 +145,7 @@ class TestCatalogLab(unittest.TestCase):
 
     def test_rejects_bad_schema_version_and_category_value(self) -> None:
         dev_copy = copy.deepcopy(self.devices_doc)
-        dev_copy["schema_version"] = 2
+        dev_copy["schema_version"] = 99
         repos_copy = copy.deepcopy(self.repos_doc)
         repos_copy["categories"][0]["title"] = ""
         errors = catalog.validate_data(dev_copy, repos_copy, ROOT)
@@ -180,10 +185,65 @@ class TestCatalogLab(unittest.TestCase):
                 }
             }
         }
-        updated, changed = sync_github_stats.apply_graphql_results(sample_doc, mock_gql)
+        updated, changed, missing = sync_github_stats.apply_graphql_results(sample_doc, mock_gql)
         self.assertEqual(updated, 1)
         self.assertTrue(changed)
+        self.assertEqual(missing, [])
         self.assertEqual(sample_doc["repos"][0]["language"], "N/A")
+
+
+    def test_rejects_estimate_without_uncertainty(self) -> None:
+        dev_copy = copy.deepcopy(self.devices_doc)
+        rev = dev_copy["devices"][0]["revisions"][0]
+        rev["evidence"] = "estimate"
+        rev.pop("source_url", None)
+        errors = catalog.validate_data(dev_copy, self.repos_doc, ROOT)
+        self.assertTrue(any("uncertainty marker" in e for e in errors))
+
+    def test_rejects_dts_without_dts_urls(self) -> None:
+        dev_copy = copy.deepcopy(self.devices_doc)
+        dev_copy["devices"][0].pop("dts_urls", None)
+        errors = catalog.validate_data(dev_copy, self.repos_doc, ROOT)
+        self.assertTrue(any("evidence 'dts' requires" in e for e in errors))
+
+    def test_rejects_vendor_without_source_url(self) -> None:
+        dev_copy = copy.deepcopy(self.devices_doc)
+        rev = dev_copy["devices"][0]["revisions"][0]
+        rev["evidence"] = "vendor"
+        rev.pop("source_url", None)
+        errors = catalog.validate_data(dev_copy, self.repos_doc, ROOT)
+        self.assertTrue(any("source_url" in e for e in errors))
+
+    def test_rejects_unknown_device_id(self) -> None:
+        repos_copy = copy.deepcopy(self.repos_doc)
+        repos_copy["repos"][0]["device_ids"] = ["not-a-device"]
+        errors = catalog.validate_data(self.devices_doc, repos_copy, ROOT)
+        self.assertTrue(any("unknown device_id" in e for e in errors))
+
+    def test_rejects_missing_doc_fragment(self) -> None:
+        dev_copy = copy.deepcopy(self.devices_doc)
+        dev_copy["devices"][0]["doc"] = "docs/devices/viettel-32x6.md#missing-anchor"
+        errors = catalog.validate_data(dev_copy, self.repos_doc, ROOT)
+        self.assertTrue(any("fragment not found" in e for e in errors))
+
+    def test_counts_follow_catalog_size(self) -> None:
+        text = catalog.render_counts(self.devices_doc, self.repos_doc)
+        self.assertIn(f"{len(self.devices_doc['devices'])} dòng thiết bị", text)
+        self.assertIn(f"{len(self.repos_doc['repos'])} kho GitHub", text)
+
+    def test_graphql_missing_node_does_not_mutate_stars(self) -> None:
+        sample_doc = {
+            "updated_at": "2026-01-01",
+            "repos": [{"full_name": "gone/repo", "stars": 3, "forks": 1, "language": "C"}],
+        }
+        updated, changed, missing = sync_github_stats.apply_graphql_results(
+            sample_doc, {"data": {"r0": None}}
+        )
+        self.assertEqual(updated, 0)
+        self.assertFalse(changed)
+        self.assertEqual(missing, ["gone/repo"])
+        self.assertEqual(sample_doc["repos"][0]["stars"], 3)
+        self.assertEqual(sample_doc["updated_at"], "2026-01-01")
 
 
 if __name__ == "__main__":

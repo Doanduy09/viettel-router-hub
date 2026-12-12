@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# [VERIFIED-GOLDEN: graphql-stats-sync | 2026-12-04 | DO NOT MODIFY UNLESS TARGETED]
 """Sync live GitHub repository metadata (stars, forks, pushed_at, archived)
 into data/repos.json using a single batched GitHub GraphQL API request.
 
@@ -57,13 +56,18 @@ def fetch_graphql(query: str, token: str, timeout: int = HTTP_TIMEOUT_SECONDS) -
     return json.loads(raw)
 
 
-def apply_graphql_results(repos_doc: dict[str, Any], gql_response: dict[str, Any]) -> tuple[int, bool]:
+def apply_graphql_results(
+    repos_doc: dict[str, Any], gql_response: dict[str, Any]
+) -> tuple[int, bool, list[str]]:
     data = gql_response.get("data") or {}
     updated = 0
     changed = False
+    missing: list[str] = []
     for idx, repo in enumerate(repos_doc.get("repos", [])):
         node = data.get(f"r{idx}")
+        full_name = repo.get("full_name") if isinstance(repo.get("full_name"), str) else f"repos[{idx}]"
         if not isinstance(node, dict):
+            missing.append(full_name)
             continue
         if isinstance(node.get("stargazerCount"), int) and repo.get("stars") != node["stargazerCount"]:
             repo["stars"] = node["stargazerCount"]
@@ -84,9 +88,9 @@ def apply_graphql_results(repos_doc: dict[str, Any], gql_response: dict[str, Any
                 repo["language"] = new_lang
                 changed = True
         updated += 1
-    if updated > 0 and changed:
+    if updated > 0 and changed and not missing:
         repos_doc["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    return updated, changed
+    return updated, changed, missing
 
 
 def main() -> int:
@@ -118,7 +122,19 @@ def main() -> int:
             file=sys.stderr,
         )
 
-    updated, changed = apply_graphql_results(repos_doc, response)
+    updated, changed, missing = apply_graphql_results(repos_doc, response)
+    if missing:
+        print(
+            "[ERROR] GitHub returned no repository node for: " + ", ".join(missing),
+            file=sys.stderr,
+        )
+        for name in missing:
+            print(f"[ERROR] missing repository: {name}", file=sys.stderr)
+        print(
+            "[ERROR] Refusing to write data/repos.json while any catalog repo is missing or renamed.",
+            file=sys.stderr,
+        )
+        return 1
     if updated == 0:
         print("[ERROR] GraphQL returned 0 valid repository records; refusing to write stale data.", file=sys.stderr)
         return 1
@@ -140,4 +156,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-# [/VERIFIED-GOLDEN]

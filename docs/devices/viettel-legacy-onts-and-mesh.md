@@ -4,6 +4,8 @@ Trang này tổng hợp các dòng thiết bị đời cũ (Wi-Fi 4 / Wi-Fi 5 GP
 
 ---
 
+<a id="zte-f608-f600w"></a>
+
 ## 1. ZTE ZXHN F608 & ZTE ZXHN F600W (GPON ONT Đời Cũ)
 
 - **Vai trò:** Các dòng Modem quang GPON 1 băng tần (2.4 GHz Wi-Fi 4) đời đầu của hạ tầng FTTH Viettel.
@@ -15,6 +17,8 @@ Trang này tổng hợp các dòng thiết bị đời cũ (Wi-Fi 4 / Wi-Fi 5 GP
 
 ---
 
+<a id="nokia-g-series-ont"></a>
+
 ## 2. Nokia G-Series GPON ONT (`G-240W-C`, `G-240W-F`, `G-140W-H`)
 
 - **Vai trò:** Modem quang GPON phân phối ở một số khu vực/nhánh OLT Nokia (Alcatel-Lucent) và gói doanh nghiệp nhỏ.
@@ -23,6 +27,8 @@ Trang này tổng hợp các dòng thiết bị đời cũ (Wi-Fi 4 / Wi-Fi 5 GP
 - **Khuyến nghị vận hành:** Giữ nguyên firmware quang nhà mạng, ưu tiên chuyển **Bridge Mode** (cần bảo toàn `GPON SN` / `LOID`) và quay PPPoE trên router OpenWrt phía sau.
 
 ---
+
+<a id="tplink-hx220-hx510-ex220"></a>
 
 ## 3. TP-Link Aginet `HX220` / `HX510` / `EX220` (Mesh & Router Wi-Fi 6)
 
