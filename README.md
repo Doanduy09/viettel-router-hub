@@ -60,18 +60,18 @@ Cột **Bằng chứng** ghi mức chắc của thông số trên dòng đó. **
 
 ## Bản build đã gắn profile
 
-Chỉ những profile mà hồ sơ thiết bị hoặc trang release đã nêu. Ô checksum ghi `chưa gắn trong hub` khi kho này không lưu `sha256` — đối chiếu file checksum trên nhánh hoặc trang release trước khi nạp. Không flash chéo profile giữa NR3053, 32X6 và vAP-120WD.
+Chỉ những profile mà hồ sơ thiết bị hoặc trang release đã nêu (tìm kiếm nhanh tất cả phiên bản & mã SHA-256 trên [Duydoan Firmware Finder](https://doanduy09.github.io/Duydoan-IPQ-MDT/) hoặc trang [GitHub Releases](https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases)). Ô checksum ghi `chưa gắn trong hub` khi kho này không lưu `sha256` — đối chiếu file checksum trên nhánh hoặc trang release trước khi nạp. Không flash chéo profile giữa NR3053, 32X6 và vAP-120WD.
 
 <!-- BUILDS_TABLE_START -->
 | Thiết bị | Bản build | Profile | Artifact | Ref | Checksum |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [Viettel / SDMC NR3053 (AX3000)](docs/devices/sdmc-nr3053-32x6.md) | [ImmortalWrt 25.12 mt_wifi U-BootMod](https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/filogic-wed-25.12) | `viettel_nr3053` | `sysupgrade.itb` | `filogic-wed-25.12` | chưa gắn trong hub |
-| [Viettel / SDMC NR3053 (AX3000)](docs/devices/sdmc-nr3053-32x6.md) | [ImmortalWrt SNAPSHOT K6.18 U-BootMod](https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/master) | `viettel_nr3053` | `sysupgrade.itb` | `master` | chưa gắn trong hub |
-| [Viettel / SDMC NR3053 (AX3000)](docs/devices/sdmc-nr3053-32x6.md) | [Stock UBI (không nạp file .itb của U-BootMod)](https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/master) | `sdmc_mt3053` | `bin / factory.ubi` | `master` | chưa gắn trong hub |
+| [Viettel / SDMC NR3053 (AX3000)](docs/devices/sdmc-nr3053-32x6.md) | [ImmortalWrt 25.12 mt_wifi U-BootMod](https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases) | `viettel_nr3053` | `sysupgrade.itb` | `filogic-wed-25.12` | chưa gắn trong hub |
+| [Viettel / SDMC NR3053 (AX3000)](docs/devices/sdmc-nr3053-32x6.md) | [ImmortalWrt SNAPSHOT K6.18 U-BootMod](https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases) | `viettel_nr3053` | `sysupgrade.itb` | `master` | chưa gắn trong hub |
+| [Viettel / SDMC NR3053 (AX3000)](docs/devices/sdmc-nr3053-32x6.md) | [Stock UBI (không nạp file .itb của U-BootMod)](https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases) | `sdmc_mt3053` | `bin / factory.ubi` | `master` | chưa gắn trong hub |
 | [Viettel / SDMC NR3053 (AX3000)](docs/devices/sdmc-nr3053-32x6.md) | [ImmortalWrt 25.12.2](https://github.com/diepkhoa/sdmc-nr3053-repo/releases/tag/v25.12.2) | `sdmc_nr3053` | `squashfs-sysupgrade.bin` | `v25.12.2` | chưa gắn trong hub |
-| [Viettel 32X6 (vAP-32X6V1 / H32X6 AX3000)](docs/devices/viettel-32x6.md) | [ImmortalWrt 25.12 mt_wifi U-BootMod](https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/filogic-wed-25.12) | `viettel_32x6` | `sysupgrade.itb` | `filogic-wed-25.12` | chưa gắn trong hub |
-| [Viettel 32X6 (vAP-32X6V1 / H32X6 AX3000)](docs/devices/viettel-32x6.md) | [ImmortalWrt SNAPSHOT K6.18 mt76 U-BootMod](https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/master) | `viettel_32x6` | `sysupgrade.itb` | `master` | chưa gắn trong hub |
-| [Viettel vAP-120WD (Home WiFi 5)](docs/devices/viettel-vap-120wd.md) | [ImmortalWrt SNAPSHOT K6.18 Không PassWall](https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/master) | `viettel_vap-120wd` | `squashfs-factory.bin` | `master` | chưa gắn trong hub |
+| [Viettel 32X6 (vAP-32X6V1 / H32X6 AX3000)](docs/devices/viettel-32x6.md) | [ImmortalWrt 25.12 mt_wifi U-BootMod](https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases) | `viettel_32x6` | `sysupgrade.itb` | `filogic-wed-25.12` | chưa gắn trong hub |
+| [Viettel 32X6 (vAP-32X6V1 / H32X6 AX3000)](docs/devices/viettel-32x6.md) | [ImmortalWrt SNAPSHOT K6.18 mt76 U-BootMod](https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases) | `viettel_32x6` | `sysupgrade.itb` | `master` | chưa gắn trong hub |
+| [Viettel vAP-120WD (Home WiFi 5)](docs/devices/viettel-vap-120wd.md) | [ImmortalWrt SNAPSHOT K6.18 Không PassWall](https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases) | `viettel_vap-120wd` | `squashfs-factory.bin` | `master` | chưa gắn trong hub |
 <!-- BUILDS_TABLE_END -->
 
 ---
@@ -83,7 +83,7 @@ Chỉ những profile mà hồ sơ thiết bị hoặc trang release đã nêu. 
 
 | Kho lưu trữ | Dòng máy hỗ trợ | Sao / Fork | Ngôn ngữ | Cập nhật | Mô tả kỹ thuật |
 | :--- | :--- | :-: | :--- | :--- | :--- |
-| [`Doanduy09/Duydoan-IPQ-MDT`](https://github.com/Doanduy09/Duydoan-IPQ-MDT) | SDMC NR3053, Viettel 32X6, Viettel vAP-120WD, Xiaomi 3G / 3 Pro | 10 / 4 | C | 2026-12-14 | Hệ thống CI build đêm tự động ImmortalWrt 25.12 (K6.12 mt_wifi + HNAT/WED) & SNAPSHOT (K6.18 PPE HNAT/WED) của DOANDUY, hỗ trợ SDMC NR3053, Viettel 32X6, Viettel vAP-120WD (ramips-mt7621) cùng Xiaomi 3G/3 Pro, tích hợp LuCI Argon Tiếng Việt và luci-app-doanduy-modem. |
+| [`Doanduy09/Duydoan-IPQ-MDT`](https://github.com/Doanduy09/Duydoan-IPQ-MDT) | SDMC NR3053, Viettel 32X6, Viettel vAP-120WD, Xiaomi 3G / 3 Pro | 10 / 4 | C | 2026-12-14 | Hệ thống CI build đêm tự động ImmortalWrt 25.12 (K6.12 mt_wifi + HNAT/WED) & SNAPSHOT (K6.18 PPE HNAT/WED) của DOANDUY, hỗ trợ SDMC NR3053, Viettel 32X6, Viettel vAP-120WD (ramips-mt7621) cùng Xiaomi 3G/3 Pro, tích hợp LuCI Argon Tiếng Việt và luci-app-doanduy-modem (Tìm kiếm ROM trực tuyến: https://doanduy09.github.io/Duydoan-IPQ-MDT/). |
 | [`diepkhoa/sdmc-nr3053-repo`](https://github.com/diepkhoa/sdmc-nr3053-repo) | SDMC NR3053 | 7 / 3 | N/A | 2026-12-07 | Build ImmortalWrt 25.12.x tự động hàng tuần, ổn định, không cá nhân hóa, hỗ trợ U-Boot web recovery (uboot-ubi-httpd), bảo toàn 1 WAN + 3 LAN & MAC gốc. |
 | [`realldz/econet-42x6-openwrt`](https://github.com/realldz/econet-42x6-openwrt) | Viettel vGP-42X6V1 | 7 / 2 | Shell | 2026-10-20 | Port OpenWrt cộng đồng cho ONT Econet vGP-42X6V1 (Airoha EN7523): DTS, patch kernel và Image Builder. Ethernet/Wi-Fi thử nghiệm; đường quang GPON không hoạt động. |
 | [`wmemcmp/h3601p`](https://github.com/wmemcmp/h3601p) | ZTE ZXHN H3601P V9 | 4 / 0 | N/A | 2026-10-11 | Port OpenWrt độc lập, phân tích dump và tài liệu phần cứng chi tiết cho ZTE H3601P V9 (Sanechips ZX279128S, NPU, mt76 Wi-Fi 6). |

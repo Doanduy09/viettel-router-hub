@@ -34,7 +34,7 @@
           "ref": "filogic-wed-25.12",
           "profile": "viettel_nr3053",
           "artifact": "sysupgrade.itb",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/filogic-wed-25.12"
+          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases"
         },
         {
           "label": "ImmortalWrt SNAPSHOT K6.18 U-BootMod",
@@ -42,7 +42,7 @@
           "ref": "master",
           "profile": "viettel_nr3053",
           "artifact": "sysupgrade.itb",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/master"
+          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases"
         },
         {
           "label": "Stock UBI (không nạp file .itb của U-BootMod)",
@@ -50,7 +50,7 @@
           "ref": "master",
           "profile": "sdmc_mt3053",
           "artifact": "bin / factory.ubi",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/master"
+          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases"
         },
         {
           "label": "ImmortalWrt 25.12.2",
@@ -94,7 +94,7 @@
           "ref": "filogic-wed-25.12",
           "profile": "viettel_32x6",
           "artifact": "sysupgrade.itb",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/filogic-wed-25.12"
+          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases"
         },
         {
           "label": "ImmortalWrt SNAPSHOT K6.18 mt76 U-BootMod",
@@ -102,7 +102,7 @@
           "ref": "master",
           "profile": "viettel_32x6",
           "artifact": "sysupgrade.itb",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/master"
+          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases"
         }
       ]
     },
@@ -137,7 +137,7 @@
           "ref": "master",
           "profile": "viettel_vap-120wd",
           "artifact": "squashfs-factory.bin",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/master"
+          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases"
         }
       ]
     },
