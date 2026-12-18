@@ -64,16 +64,16 @@ class TestCatalogLab(unittest.TestCase):
         self.assertTrue(any("non-negative integer" in e for e in errors))
 
     def test_graphql_query_builder_and_apply(self) -> None:
-        names = ["Doanduy09/Duydoan-IPQ-MTK", "diepkhoa/sdmc-nr3053-repo"]
+        names = ["Doanduy09/Duydoan-IPQ-MDT", "diepkhoa/sdmc-nr3053-repo"]
         q = sync_github_stats.build_graphql_query(names)
-        self.assertIn('r0: repository(owner: "Doanduy09", name: "Duydoan-IPQ-MTK")', q)
+        self.assertIn('r0: repository(owner: "Doanduy09", name: "Duydoan-IPQ-MDT")', q)
         self.assertIn('r1: repository(owner: "diepkhoa", name: "sdmc-nr3053-repo")', q)
 
         sample_doc = {
             "updated_at": "2026-01-01",
             "repos": [
                 {
-                    "full_name": "Doanduy09/Duydoan-IPQ-MTK",
+                    "full_name": "Doanduy09/Duydoan-IPQ-MDT",
                     "stars": 0,
                     "forks": 0,
                     "pushed_at": "2026-01-01T00:00:00Z",
@@ -165,7 +165,7 @@ class TestCatalogLab(unittest.TestCase):
             "updated_at": "2026-01-01",
             "repos": [
                 {
-                    "full_name": "Doanduy09/Duydoan-IPQ-MTK",
+                    "full_name": "Doanduy09/Duydoan-IPQ-MDT",
                     "stars": 1,
                     "forks": 0,
                     "pushed_at": "2026-01-01T00:00:00Z",

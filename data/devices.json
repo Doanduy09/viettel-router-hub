@@ -9,8 +9,8 @@
       "type": "Router Wi-Fi 6 / Mesh",
       "doc": "docs/devices/sdmc-nr3053-32x6.md",
       "dts_urls": [
-        "https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/master/target/linux/mediatek/dts/mt7981b-viettel-nr3053.dts",
-        "https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/master/target/linux/mediatek/dts/mt7981b-sdmc-mt3053.dts"
+        "https://github.com/Doanduy09/Duydoan-IPQ-MDT/blob/master/target/linux/mediatek/dts/mt7981b-viettel-nr3053.dts",
+        "https://github.com/Doanduy09/Duydoan-IPQ-MDT/blob/master/target/linux/mediatek/dts/mt7981b-sdmc-mt3053.dts"
       ],
       "revisions": [
         {
@@ -20,7 +20,7 @@
           "flash": "256 MB SPI-NAND (Dosilicon DS35Q2GBS)",
           "wifi": "AX3000 (MT7976CN: 2.4G 574 Mbps + 5G 2402 Mbps 160MHz)",
           "ports": "1x WAN GbE + 3x LAN GbE (MT7531AE)",
-          "openwrt_status": "Hỗ trợ xuất sắc (Duydoan-IPQ-MTK K6.12 & K6.18 / OpenWrt 24.10 / KeeneticOS)",
+          "openwrt_status": "Hỗ trợ xuất sắc (Duydoan-IPQ-MDT K6.12 & K6.18 / OpenWrt 24.10 / KeeneticOS)",
           "unlock_status": "Mở SSH/Telnet qua patch backup (nr3053-tools) hoặc U-Boot web recovery",
           "risk_level": "Thấp (Bắt buộc backup BL2/FIP/Factory; KHÔNG flash chéo ảnh 32X6)",
           "evidence": "dts",
@@ -30,27 +30,27 @@
       "builds": [
         {
           "label": "ImmortalWrt 25.12 mt_wifi U-BootMod",
-          "repo": "Doanduy09/Duydoan-IPQ-MTK",
+          "repo": "Doanduy09/Duydoan-IPQ-MDT",
           "ref": "filogic-wed-25.12",
           "profile": "viettel_nr3053",
           "artifact": "sysupgrade.itb",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MTK/tree/filogic-wed-25.12"
+          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/filogic-wed-25.12"
         },
         {
           "label": "ImmortalWrt SNAPSHOT K6.18 U-BootMod",
-          "repo": "Doanduy09/Duydoan-IPQ-MTK",
+          "repo": "Doanduy09/Duydoan-IPQ-MDT",
           "ref": "master",
           "profile": "viettel_nr3053",
           "artifact": "sysupgrade.itb",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MTK/tree/master"
+          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/master"
         },
         {
           "label": "Stock UBI (không nạp file .itb của U-BootMod)",
-          "repo": "Doanduy09/Duydoan-IPQ-MTK",
+          "repo": "Doanduy09/Duydoan-IPQ-MDT",
           "ref": "master",
           "profile": "sdmc_mt3053",
           "artifact": "bin / factory.ubi",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MTK/tree/master"
+          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/master"
         },
         {
           "label": "ImmortalWrt 25.12.2",
@@ -69,8 +69,8 @@
       "type": "Router Wi-Fi 6 / Mesh",
       "doc": "docs/devices/viettel-32x6.md",
       "dts_urls": [
-        "https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/filogic-wed-25.12/target/linux/mediatek/dts-ext/mt7981b-viettel-32x6.dts",
-        "https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/master/target/linux/mediatek/dts/mt7981b-viettel-32x6.dts"
+        "https://github.com/Doanduy09/Duydoan-IPQ-MDT/blob/filogic-wed-25.12/target/linux/mediatek/dts-ext/mt7981b-viettel-32x6.dts",
+        "https://github.com/Doanduy09/Duydoan-IPQ-MDT/blob/master/target/linux/mediatek/dts/mt7981b-viettel-32x6.dts"
       ],
       "revisions": [
         {
@@ -80,7 +80,7 @@
           "flash": "128 MB SPI-NAND (Factory@0x180000, FIP@0x380000, ubi@0x580000)",
           "wifi": "AX3000 (MT7976CN: 2.4G 574 Mbps + 5G 2402 Mbps 160MHz)",
           "ports": "1x WAN GbE + 2x LAN GbE (MT7531AE)",
-          "openwrt_status": "Hỗ trợ tốt (Duydoan-IPQ-MTK K6.12 & K6.18 U-BootMod .itb / KeeneticOS)",
+          "openwrt_status": "Hỗ trợ tốt (Duydoan-IPQ-MDT K6.12 & K6.18 U-BootMod .itb / KeeneticOS)",
           "unlock_status": "Nạp U-BootMod riêng của 32X6 (KHÔNG dùng FIP/ảnh 256MB của NR3053)",
           "risk_level": "Trung bình — Hard brick nếu flash nhầm ảnh hoặc FIP của NR3053",
           "evidence": "dts",
@@ -90,19 +90,19 @@
       "builds": [
         {
           "label": "ImmortalWrt 25.12 mt_wifi U-BootMod",
-          "repo": "Doanduy09/Duydoan-IPQ-MTK",
+          "repo": "Doanduy09/Duydoan-IPQ-MDT",
           "ref": "filogic-wed-25.12",
           "profile": "viettel_32x6",
           "artifact": "sysupgrade.itb",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MTK/tree/filogic-wed-25.12"
+          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/filogic-wed-25.12"
         },
         {
           "label": "ImmortalWrt SNAPSHOT K6.18 mt76 U-BootMod",
-          "repo": "Doanduy09/Duydoan-IPQ-MTK",
+          "repo": "Doanduy09/Duydoan-IPQ-MDT",
           "ref": "master",
           "profile": "viettel_32x6",
           "artifact": "sysupgrade.itb",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MTK/tree/master"
+          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/master"
         }
       ]
     },
@@ -113,7 +113,7 @@
       "type": "Access Point / Mesh Wi-Fi 5",
       "doc": "docs/devices/viettel-vap-120wd.md",
       "dts_urls": [
-        "https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/master/target/linux/ramips/dts/mt7621_viettel_vap-120wd.dts"
+        "https://github.com/Doanduy09/Duydoan-IPQ-MDT/blob/master/target/linux/ramips/dts/mt7621_viettel_vap-120wd.dts"
       ],
       "revisions": [
         {
@@ -123,7 +123,7 @@
           "flash": "128 MB Parallel NAND (u-boot@0x0, factory@0x100000, kernel@0x140000, ubi@0x540000)",
           "wifi": "AC1200 (MT7615DN: 2.4G 300 Mbps + 5G 867 Mbps)",
           "ports": "1x WAN GbE + 2x LAN GbE",
-          "openwrt_status": "Hỗ trợ build trên Duydoan-IPQ-MTK master ramips-mt7621 Không PassWall (dựa trên OpenWrt PR #16610 chưa merge upstream)",
+          "openwrt_status": "Hỗ trợ build trên Duydoan-IPQ-MDT master ramips-mt7621 Không PassWall (dựa trên OpenWrt PR #16610 chưa merge upstream)",
           "unlock_status": "Bật SSH offline bằng giải mã backup AES-256-CBC (vap120wd-openssh)",
           "risk_level": "Trung bình (Bắt buộc backup u-boot/config/factory qua UART/SSH; RAM 128MB không chạy PassWall2)",
           "evidence": "dts",
@@ -133,11 +133,11 @@
       "builds": [
         {
           "label": "ImmortalWrt SNAPSHOT K6.18 Không PassWall",
-          "repo": "Doanduy09/Duydoan-IPQ-MTK",
+          "repo": "Doanduy09/Duydoan-IPQ-MDT",
           "ref": "master",
           "profile": "viettel_vap-120wd",
           "artifact": "squashfs-factory.bin",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MTK/tree/master"
+          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/tree/master"
         }
       ]
     },

@@ -36,4 +36,4 @@ Trang này tổng hợp các dòng thiết bị đời cũ (Wi-Fi 4 / Wi-Fi 5 GP
 - **Cảnh báo Revision cực kỳ quan trọng (`EX220`):**
   - OpenWrt upstream có profile `tplink_ex220-v1-nand` (128 MB NAND, dùng cho lô `EX220(RU)MTS Ver:1.30` tại Nga), **KHÔNG PHẢI** bản 16 MB SPI-NOR (`ex220-v1`/`v2`) phổ biến tại thị trường Việt Nam. **Tuyệt đối không flash chéo ảnh `ex220-v1-nand` lên máy SPI-NOR 16 MB.**
   - Dòng `HX220` / `HX510` dùng firmware TP-Link Aginet EasyMesh khóa chữ ký, chưa có bản OpenWrt thương mại ổn định.
-- **Khuyến nghị vận hành:** Dùng ở chế độ **Access Point / EasyMesh có dây (Ethernet backhaul)** sau router chính chạy `Duydoan-IPQ-MTK`.
+- **Khuyến nghị vận hành:** Dùng ở chế độ **Access Point / EasyMesh có dây (Ethernet backhaul)** sau router chính chạy `Duydoan-IPQ-MDT`.

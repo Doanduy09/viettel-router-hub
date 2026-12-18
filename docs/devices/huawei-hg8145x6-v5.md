@@ -32,4 +32,4 @@
 
 - **Vai trò:** Các dòng GPON ONT thế hệ trước của Huawei phân phối rộng rãi trên mạng Viettel (`HG8045A5` 2.4G Wi-Fi 4, `HG8245H` 4x GbE + FXS Wi-Fi 4, `HG8245W5` Wi-Fi 5 AC1200).
 - **OpenWrt:** **Không hỗ trợ** (SoC HiSilicon GPON đóng nguồn).
-- **Khuyến nghị:** Giữ nguyên firmware quang để chạy **Bridge Mode** (bảo toàn PLOAM/GPON SN) kết nối tới router chính chạy `Duydoan-IPQ-MTK`.
+- **Khuyến nghị:** Giữ nguyên firmware quang để chạy **Bridge Mode** (bảo toàn PLOAM/GPON SN) kết nối tới router chính chạy `Duydoan-IPQ-MDT`.

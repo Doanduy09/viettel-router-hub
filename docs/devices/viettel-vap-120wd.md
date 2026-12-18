@@ -30,7 +30,7 @@ Dựa trên phân tích DTS & OpenWrt upstream PR đang mở (chưa merge) [`ope
 
 ## 3. Chuyển sang OpenWrt / ImmortalWrt
 
-- **Bản build tự động hàng đêm (DOANDUY):** [`Doanduy09/Duydoan-IPQ-MTK`](https://github.com/Doanduy09/Duydoan-IPQ-MTK) — nhánh `master` (Kernel 6.18, target `ramips-mt7621`, profile `viettel_vap-120wd`, **bản Không PassWall** để tránh OOM trên RAM 128 MB).
-- **Nguồn DTS chuẩn:** [`mt7621_viettel_vap-120wd.dts`](https://github.com/Doanduy09/Duydoan-IPQ-MTK/blob/master/target/linux/ramips/dts/mt7621_viettel_vap-120wd.dts) (chuyển sang chuẩn Kernel 6.18 `nvmem-layout` dựa trên PR chưa merge [`openwrt/openwrt#16610`](https://github.com/openwrt/openwrt/pull/16610) & [`cuongpipe/120wd`](https://github.com/cuongpipe/120wd)).
+- **Bản build tự động hàng đêm (DOANDUY):** [`Doanduy09/Duydoan-IPQ-MDT`](https://github.com/Doanduy09/Duydoan-IPQ-MDT) — nhánh `master` (Kernel 6.18, target `ramips-mt7621`, profile `viettel_vap-120wd`, **bản Không PassWall** để tránh OOM trên RAM 128 MB).
+- **Nguồn DTS chuẩn:** [`mt7621_viettel_vap-120wd.dts`](https://github.com/Doanduy09/Duydoan-IPQ-MDT/blob/master/target/linux/ramips/dts/mt7621_viettel_vap-120wd.dts) (chuyển sang chuẩn Kernel 6.18 `nvmem-layout` dựa trên PR chưa merge [`openwrt/openwrt#16610`](https://github.com/openwrt/openwrt/pull/16610) & [`cuongpipe/120wd`](https://github.com/cuongpipe/120wd)).
 - **Nạp lần đầu:** Chuẩn bị ảnh cài đặt `*-viettel_vap-120wd-squashfs-factory.bin` *(KHÔNG nhầm với file backup phân vùng hiệu chuẩn `factory`)* + TFTP server, kết nối UART (57600 8N1), bấm `2` vào chế độ nạp firmware bootloader → nhập `y` và địa chỉ TFTP.
 - **Bắt buộc backup** trước khi ghi đè: phân vùng `u-boot`, `config` và `factory` (hiệu chuẩn sóng Wi-Fi MT7615DN & MAC gốc).
