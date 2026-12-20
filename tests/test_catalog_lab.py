@@ -245,6 +245,17 @@ class TestCatalogLab(unittest.TestCase):
         self.assertEqual(sample_doc["repos"][0]["stars"], 3)
         self.assertEqual(sample_doc["updated_at"], "2026-01-01")
 
+    def test_accepts_github_pages_build_deeplink_and_rejects_foreign_url(self) -> None:
+        dev_copy = copy.deepcopy(self.devices_doc)
+        dev_copy["devices"][0]["builds"][0]["url"] = (
+            "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=NR3053"
+        )
+        self.assertEqual(catalog.validate_data(dev_copy, self.repos_doc, ROOT), [])
+
+        dev_copy["devices"][0]["builds"][0]["url"] = "https://other.github.io/wrong-repo/?q=NR3053"
+        errors = catalog.validate_data(dev_copy, self.repos_doc, ROOT)
+        self.assertTrue(any("url must point at repo" in e for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

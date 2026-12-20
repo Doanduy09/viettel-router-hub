@@ -141,6 +141,18 @@ def _known_repo_names(repos_doc: dict[str, Any]) -> set[str]:
     return names
 
 
+def _build_url_matches_repo(url: str, repo_name: str) -> bool:
+    if repo_name in url:
+        return True
+    if "/" not in repo_name:
+        return False
+    owner, name = repo_name.split("/", 1)
+    ul = url.lower()
+    gh_prefix = f"https://github.com/{owner.lower()}/{name.lower()}"
+    pages_prefix = f"https://{owner.lower()}.github.io/{name.lower()}"
+    return ul.startswith(gh_prefix) or ul.startswith(pages_prefix)
+
+
 def _spec_has_uncertainty(rev: dict[str, Any]) -> bool:
     blob = " ".join(str(rev.get(field) or "") for field in ("soc", "ram", "flash"))
     return UNCERTAINTY_RE.search(blob) is not None
@@ -273,7 +285,7 @@ def validate_data(
                     elif (
                         isinstance(url, str)
                         and isinstance(repo_name, str)
-                        and repo_name not in url
+                        and not _build_url_matches_repo(url, repo_name)
                     ):
                         errors.append(f"{bprefix} url must point at repo '{repo_name}'")
                     sha = build.get("sha256")

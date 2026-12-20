@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-20",
   "devices": [
     {
       "id": "sdmc-nr3053",
@@ -20,37 +20,61 @@
           "flash": "256 MB SPI-NAND (Dosilicon DS35Q2GBS)",
           "wifi": "AX3000 (MT7976CN: 2.4G 574 Mbps + 5G 2402 Mbps 160MHz)",
           "ports": "1x WAN GbE + 3x LAN GbE (MT7531AE)",
-          "openwrt_status": "Hỗ trợ xuất sắc (Duydoan-IPQ-MDT K6.12 & K6.18 / OpenWrt 24.10 / KeeneticOS)",
+          "openwrt_status": "Hỗ trợ xuất sắc (Duydoan-IPQ-MDT 25.12 K6.12 HNAT/WED Nhóm 05/06 & K6.18 PPE Nhóm 15/16 / KeeneticOS)",
           "unlock_status": "Mở SSH/Telnet qua patch backup (nr3053-tools) hoặc U-Boot web recovery",
           "risk_level": "Thấp (Bắt buộc backup BL2/FIP/Factory; KHÔNG flash chéo ảnh 32X6)",
           "evidence": "dts",
-          "verified_at": "2026-12-07"
+          "verified_at": "2026-12-20"
         }
       ],
       "builds": [
         {
-          "label": "ImmortalWrt 25.12 mt_wifi U-BootMod",
+          "label": "Nhóm 05 · ImmortalWrt 25.12 mt_wifi HNAT/WED U-BootMod (Thuần / No-PassWall)",
           "repo": "Doanduy09/Duydoan-IPQ-MDT",
           "ref": "filogic-wed-25.12",
           "profile": "viettel_nr3053",
-          "artifact": "sysupgrade.itb",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases"
+          "artifact": "squashfs-sysupgrade.itb",
+          "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=NR3053"
         },
         {
-          "label": "ImmortalWrt SNAPSHOT K6.18 U-BootMod",
+          "label": "Nhóm 06 · ImmortalWrt 25.12 mt_wifi HNAT/WED U-BootMod (PassWall 2)",
+          "repo": "Doanduy09/Duydoan-IPQ-MDT",
+          "ref": "filogic-wed-25.12",
+          "profile": "viettel_nr3053",
+          "artifact": "squashfs-sysupgrade.itb",
+          "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=NR3053"
+        },
+        {
+          "label": "Nhóm 05/06 · ImmortalWrt 25.12 HNAT/WED Stock U-Boot (factory.ubi chỉ có ở bản Thuần)",
+          "repo": "Doanduy09/Duydoan-IPQ-MDT",
+          "ref": "filogic-wed-25.12",
+          "profile": "sdmc_mt3053",
+          "artifact": "factory.ubi (Thuần) / squashfs-sysupgrade.bin",
+          "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=NR3053"
+        },
+        {
+          "label": "Nhóm 15 · ImmortalWrt SNAPSHOT K6.18 PPE U-BootMod (Thuần / No-PassWall)",
           "repo": "Doanduy09/Duydoan-IPQ-MDT",
           "ref": "master",
           "profile": "viettel_nr3053",
-          "artifact": "sysupgrade.itb",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases"
+          "artifact": "squashfs-sysupgrade.itb",
+          "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=NR3053"
         },
         {
-          "label": "Stock UBI (không nạp file .itb của U-BootMod)",
+          "label": "Nhóm 16 · ImmortalWrt SNAPSHOT K6.18 PPE U-BootMod (PassWall 2)",
+          "repo": "Doanduy09/Duydoan-IPQ-MDT",
+          "ref": "master-passwall",
+          "profile": "viettel_nr3053",
+          "artifact": "squashfs-sysupgrade.itb",
+          "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=NR3053"
+        },
+        {
+          "label": "Nhóm 15/16 · ImmortalWrt SNAPSHOT K6.18 Stock U-Boot (factory.ubi chỉ có ở bản Thuần)",
           "repo": "Doanduy09/Duydoan-IPQ-MDT",
           "ref": "master",
           "profile": "sdmc_mt3053",
-          "artifact": "bin / factory.ubi",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases"
+          "artifact": "factory.ubi (Thuần) / squashfs-sysupgrade.bin",
+          "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=NR3053"
         },
         {
           "label": "ImmortalWrt 25.12.2",
@@ -80,29 +104,45 @@
           "flash": "128 MB SPI-NAND (Factory@0x180000, FIP@0x380000, ubi@0x580000)",
           "wifi": "AX3000 (MT7976CN: 2.4G 574 Mbps + 5G 2402 Mbps 160MHz)",
           "ports": "1x WAN GbE + 2x LAN GbE (MT7531AE)",
-          "openwrt_status": "Hỗ trợ tốt (Duydoan-IPQ-MDT K6.12 & K6.18 U-BootMod .itb / KeeneticOS)",
+          "openwrt_status": "Hỗ trợ tốt (Duydoan-IPQ-MDT 25.12 K6.12 HNAT/WED Nhóm 05/06 & K6.18 PPE Nhóm 15/16 U-BootMod .itb / KeeneticOS)",
           "unlock_status": "Nạp U-BootMod riêng của 32X6 (KHÔNG dùng FIP/ảnh 256MB của NR3053)",
           "risk_level": "Trung bình — Hard brick nếu flash nhầm ảnh hoặc FIP của NR3053",
           "evidence": "dts",
-          "verified_at": "2026-12-07"
+          "verified_at": "2026-12-20"
         }
       ],
       "builds": [
         {
-          "label": "ImmortalWrt 25.12 mt_wifi U-BootMod",
+          "label": "Nhóm 05 · ImmortalWrt 25.12 mt_wifi HNAT/WED U-BootMod (Thuần / No-PassWall)",
           "repo": "Doanduy09/Duydoan-IPQ-MDT",
           "ref": "filogic-wed-25.12",
           "profile": "viettel_32x6",
-          "artifact": "sysupgrade.itb",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases"
+          "artifact": "squashfs-sysupgrade.itb",
+          "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=32X6"
         },
         {
-          "label": "ImmortalWrt SNAPSHOT K6.18 mt76 U-BootMod",
+          "label": "Nhóm 06 · ImmortalWrt 25.12 mt_wifi HNAT/WED U-BootMod (PassWall 2)",
+          "repo": "Doanduy09/Duydoan-IPQ-MDT",
+          "ref": "filogic-wed-25.12",
+          "profile": "viettel_32x6",
+          "artifact": "squashfs-sysupgrade.itb",
+          "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=32X6"
+        },
+        {
+          "label": "Nhóm 15 · ImmortalWrt SNAPSHOT K6.18 mt76 PPE U-BootMod (Thuần / No-PassWall)",
           "repo": "Doanduy09/Duydoan-IPQ-MDT",
           "ref": "master",
           "profile": "viettel_32x6",
-          "artifact": "sysupgrade.itb",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases"
+          "artifact": "squashfs-sysupgrade.itb",
+          "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=32X6"
+        },
+        {
+          "label": "Nhóm 16 · ImmortalWrt SNAPSHOT K6.18 mt76 PPE U-BootMod (PassWall 2)",
+          "repo": "Doanduy09/Duydoan-IPQ-MDT",
+          "ref": "master-passwall",
+          "profile": "viettel_32x6",
+          "artifact": "squashfs-sysupgrade.itb",
+          "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=32X6"
         }
       ]
     },
@@ -123,21 +163,29 @@
           "flash": "128 MB Parallel NAND (u-boot@0x0, factory@0x100000, kernel@0x140000, ubi@0x540000)",
           "wifi": "AC1200 (MT7615DN: 2.4G 300 Mbps + 5G 867 Mbps)",
           "ports": "1x WAN GbE + 2x LAN GbE",
-          "openwrt_status": "Hỗ trợ build trên Duydoan-IPQ-MDT master ramips-mt7621 Không PassWall (dựa trên OpenWrt PR #16610 chưa merge upstream)",
-          "unlock_status": "Bật SSH offline bằng giải mã backup AES-256-CBC (vap120wd-openssh)",
-          "risk_level": "Trung bình (Bắt buộc backup u-boot/config/factory qua UART/SSH; RAM 128MB không chạy PassWall2)",
+          "openwrt_status": "Hỗ trợ build trên Duydoan-IPQ-MDT Nhóm 21 master ramips-mt7621 Thuần / Không PassWall (chuẩn hóa nvmem-layout K6.18)",
+          "unlock_status": "Bật SSH offline bằng giải mã backup AES-256-CBC (vap120wd-openssh); nạp mới/cứu hộ Upgrade Mode~~ qua UART 57600 8N1 TFTP mục 2",
+          "risk_level": "Trung bình (Bắt buộc backup u-boot/config/factory; KHÔNG flash qua Web UI OEM; RAM 128MB không chạy PassWall2)",
           "evidence": "dts",
-          "verified_at": "2026-12-07"
+          "verified_at": "2026-12-20"
         }
       ],
       "builds": [
         {
-          "label": "ImmortalWrt SNAPSHOT K6.18 Không PassWall",
+          "label": "Nhóm 21 · ImmortalWrt SNAPSHOT K6.18 Thuần / No-PassWall (Nạp mới / Cứu hộ UART TFTP mục 2)",
           "repo": "Doanduy09/Duydoan-IPQ-MDT",
           "ref": "master",
           "profile": "viettel_vap-120wd",
           "artifact": "squashfs-factory.bin",
-          "url": "https://github.com/Doanduy09/Duydoan-IPQ-MDT/releases"
+          "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=vAP-120WD"
+        },
+        {
+          "label": "Nhóm 21 · ImmortalWrt SNAPSHOT K6.18 Thuần / No-PassWall (Nâng cấp từ OpenWrt)",
+          "repo": "Doanduy09/Duydoan-IPQ-MDT",
+          "ref": "master",
+          "profile": "viettel_vap-120wd",
+          "artifact": "squashfs-sysupgrade.bin",
+          "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=vAP-120WD"
         }
       ]
     },

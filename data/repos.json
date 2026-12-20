@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-20",
   "categories": [
     {
       "id": "firmware",
@@ -24,6 +24,7 @@
         "SDMC NR3053",
         "Viettel 32X6",
         "Viettel vAP-120WD",
+        "ZBT-WG3526 (16M/32M)",
         "Xiaomi 3G / 3 Pro"
       ],
       "device_ids": [
@@ -31,12 +32,34 @@
         "viettel-32x6",
         "viettel-vap-120wd"
       ],
-      "stars": 10,
-      "forks": 4,
+      "stars": 13,
+      "forks": 5,
       "language": "C",
-      "pushed_at": "2026-12-14T16:42:26Z",
+      "pushed_at": "2026-12-20T00:38:12Z",
       "archived": false,
-      "summary": "Hệ thống CI build đêm tự động ImmortalWrt 25.12 (K6.12 mt_wifi + HNAT/WED) & SNAPSHOT (K6.18 PPE HNAT/WED) của DOANDUY, hỗ trợ SDMC NR3053, Viettel 32X6, Viettel vAP-120WD (ramips-mt7621) cùng Xiaomi 3G/3 Pro, tích hợp LuCI Argon Tiếng Việt và luci-app-doanduy-modem (Tìm kiếm ROM trực tuyến: https://doanduy09.github.io/Duydoan-IPQ-MDT/)."
+      "summary": "Hệ thống CI 26 nhóm ROM tự động hằng đêm (ImmortalWrt 25.12 K6.12 mt_wifi HNAT/WED Nhóm 05/06 & SNAPSHOT K6.18 PPE HNAT/WED Nhóm 15/16/21, tách biệt bản Thuần vs PassWall 2) cho SDMC NR3053, Viettel 32X6, Viettel vAP-120WD, ZBT-WG3526 và Xiaomi 3G/3 Pro — tìm ROM trực tiếp tại https://doanduy09.github.io/Duydoan-IPQ-MDT/."
+    },
+    {
+      "full_name": "Doanduy09/luci-app-doanduy-modem",
+      "url": "https://github.com/Doanduy09/luci-app-doanduy-modem",
+      "category": "firmware",
+      "models": [
+        "SDMC NR3053",
+        "Viettel 32X6",
+        "Viettel vAP-120WD",
+        "OpenWrt / ImmortalWrt 25.12 & K6.18"
+      ],
+      "device_ids": [
+        "sdmc-nr3053",
+        "viettel-32x6",
+        "viettel-vap-120wd"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "language": "Shell",
+      "pushed_at": "2026-12-19T16:27:02Z",
+      "archived": false,
+      "summary": "Bộ ứng dụng LuCI DOANDUY 5G/LTE Modem Suite (v2.9.0+): quay số QMI/MBIM/XMM/ECM (L860-GL, FM350-GL, EM9190, RM520N), gộp băng thông Multi-WAN Bonding, Auto-Mesh Đa Chip, SmartHome & cập nhật OTA kênh đôi cho OpenWrt/ImmortalWrt."
     },
     {
       "full_name": "diepkhoa/sdmc-nr3053-repo",
@@ -48,10 +71,10 @@
       "device_ids": [
         "sdmc-nr3053"
       ],
-      "stars": 7,
+      "stars": 8,
       "forks": 3,
       "language": "N/A",
-      "pushed_at": "2026-12-07T11:17:35Z",
+      "pushed_at": "2026-12-14T17:09:08Z",
       "archived": false,
       "summary": "Build ImmortalWrt 25.12.x tự động hàng tuần, ổn định, không cá nhân hóa, hỗ trợ U-Boot web recovery (uboot-ubi-httpd), bảo toàn 1 WAN + 3 LAN & MAC gốc."
     },
@@ -240,7 +263,7 @@
       "stars": 0,
       "forks": 0,
       "language": "N/A",
-      "pushed_at": "2026-12-14T17:04:58Z",
+      "pushed_at": "2026-12-15T14:24:49Z",
       "archived": false,
       "summary": "Kho biên dịch ImmortalWrt chuyên biệt cho Viettel SDMC NR3053 cập nhật thường xuyên."
     },
@@ -271,7 +294,7 @@
       "device_ids": [
         "viettel-32x6"
       ],
-      "stars": 1,
+      "stars": 0,
       "forks": 0,
       "language": "C",
       "pushed_at": "2026-07-23T12:24:59Z",
@@ -326,7 +349,7 @@
         "zte-h3601p",
         "zte-f608-f600w"
       ],
-      "stars": 530,
+      "stars": 536,
       "forks": 142,
       "language": "Python",
       "pushed_at": "2026-10-23T06:17:19Z",
@@ -360,7 +383,7 @@
       "device_ids": [
         "sdmc-nr3053"
       ],
-      "stars": 2,
+      "stars": 3,
       "forks": 2,
       "language": "Python",
       "pushed_at": "2026-08-10T14:55:05Z",
@@ -394,8 +417,8 @@
       "device_ids": [
         "zte-f6600p-f6601p"
       ],
-      "stars": 5,
-      "forks": 0,
+      "stars": 6,
+      "forks": 1,
       "language": "Python",
       "pushed_at": "2026-11-22T05:55:08Z",
       "archived": false,
@@ -595,7 +618,7 @@
       "device_ids": [
         "viettel-vgp-42x6v1"
       ],
-      "stars": 7,
+      "stars": 8,
       "forks": 2,
       "language": "Shell",
       "pushed_at": "2026-10-20T19:00:37Z",
