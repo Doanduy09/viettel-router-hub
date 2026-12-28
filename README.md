@@ -5,7 +5,7 @@ Kho lưu trữ trung tâm (Single Source of Truth) do **DOANDUY (`Doanduy09`)** 
 > **Nguyên tắc dữ liệu & pháp lý:** Kho này **không** lưu trữ binary firmware độc quyền, dump ROM gốc nhà mạng hoặc proprietary blobs (tránh rủi ro DMCA). Thông số thiết bị Viettel (Wi-Fi 4 / Wi-Fi 5 / Wi-Fi 6 / Wi-Fi 7 XGS-PON trong `data/devices.json`, kèm liên kết DTS tới `Duydoan-IPQ-MDT`) và danh mục kho GitHub (`data/repos.json`) được kiểm tra schema, mức bằng chứng và đồng bộ bảng bằng CI (`scripts/catalog.py --check`). Metadata sao/fork đồng bộ qua GitHub GraphQL API.
 
 **Quy mô danh mục:** <!-- CATALOG_COUNTS_START -->
-18 dòng thiết bị (24 revision) và 36 kho GitHub
+18 dòng thiết bị (24 revision) và 35 kho GitHub
 <!-- CATALOG_COUNTS_END -->
 
 ---
@@ -133,7 +133,6 @@ Chỉ những profile mà hồ sơ thiết bị hoặc trang release đã nêu (
 | [`2movn/Router-Manager`](https://github.com/2movn/Router-Manager) | Router Viettel / FPT / VNPT | 0 / 0 | N/A | 2026-06-18 | Công cụ quản lý xoay IP và tạo proxy dân cư hỗ trợ các dòng router nhà mạng Viettel, FPT, VNPT. |
 | [`KotVnn/custom-ddns-vg-421wd-v2`](https://github.com/KotVnn/custom-ddns-vg-421wd-v2) | Viettel vG-421WD-V2 | 0 / 0 | JavaScript | 2026-03-02 | Ứng dụng Node.js / Docker theo dõi messages.log mỗi 3 giây qua HTTPS trên vG-421WD-V2 để phát hiện đổi IP PPP và cập nhật Cloudflare DDNS. |
 | [`vulieumang/remote-reboot-modem-viettel`](https://github.com/vulieumang/remote-reboot-modem-viettel) | ZTE F670Y, ZTE F671Y | 0 / 0 | HTML | 2025-12-30 | Công cụ khởi động lại modem Viettel (F670Y, F671Y và dòng tương đương) 1-click hỗ trợ Chrome Extension, Node.js và PHP. |
-| [`byGOG/ZTE-H3601P`](https://github.com/byGOG/ZTE-H3601P) | ZTE ZXHN H3601P | 0 / 0 | Python | 2025-06-30 | Script Python tự động khởi động lại ZTE H3601P và kiểm tra trạng thái thay đổi IP WAN. |
 | [`ShindouAris/portForwarding-auto-change--Viettel-router-only-`](https://github.com/ShindouAris/portForwarding-auto-change--Viettel-router-only-) | Viettel ONT (Web UI) | 0 / 0 | Python | 2024-04-06 | Script Selenium tự động cập nhật rule Port Forwarding trên giao diện web router Viettel. |
 <!-- REPOS_TABLE_END -->
 

@@ -13,7 +13,3 @@ Dòng **ZTE ZXHN H3601P** (cùng các biến thể nhà mạng **HV3601P** và *
 2. Xác định rõ mục đích:
    - Nếu chỉ cần dùng làm **Access Point Wi-Fi 6** hoặc **Mesh phụ**: Ưu tiên cấu hình AP Mode / Bridge trên firmware gốc để giữ hiệu năng phần cứng ổn định, tránh rủi ro brick.
    - Nếu nghiên cứu port OpenWrt trên **H3601P V9**: Tham khảo quy trình dump toàn bộ SPI-NAND trước khi ghi tại [`wmemcmp/h3601p`](https://github.com/wmemcmp/h3601p).
-
-## 3. Tự động hóa trên Firmware gốc
-
-- [`byGOG/ZTE-H3601P`](https://github.com/byGOG/ZTE-H3601P): Script Python hỗ trợ khởi động lại ZTE H3601P tự động và kiểm tra sự thay đổi IP WAN.

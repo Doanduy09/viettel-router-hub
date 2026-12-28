@@ -561,23 +561,6 @@
       "summary": "Công cụ quản lý xoay IP và tạo proxy dân cư hỗ trợ các dòng router nhà mạng Viettel, FPT, VNPT."
     },
     {
-      "full_name": "byGOG/ZTE-H3601P",
-      "url": "https://github.com/byGOG/ZTE-H3601P",
-      "category": "automation",
-      "models": [
-        "ZTE ZXHN H3601P"
-      ],
-      "device_ids": [
-        "zte-h3601p"
-      ],
-      "stars": 0,
-      "forks": 0,
-      "language": "Python",
-      "pushed_at": "2025-06-30T12:08:38Z",
-      "archived": false,
-      "summary": "Script Python tự động khởi động lại ZTE H3601P và kiểm tra trạng thái thay đổi IP WAN."
-    },
-    {
       "full_name": "Scydact/homeassistant-huawei-ont",
       "url": "https://github.com/Scydact/homeassistant-huawei-ont",
       "category": "automation",
