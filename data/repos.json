@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-28",
   "categories": [
     {
       "id": "firmware",
@@ -25,19 +25,21 @@
         "Viettel 32X6",
         "Viettel vAP-120WD",
         "ZBT-WG3526 (16M/32M)",
-        "Xiaomi 3G / 3 Pro"
+        "Xiaomi 3G / 3 Pro",
+        "ZTE ONT ZWRT (39 máy ZX279133/ZX279132)"
       ],
       "device_ids": [
         "sdmc-nr3053",
         "viettel-32x6",
-        "viettel-vap-120wd"
+        "viettel-vap-120wd",
+        "zte-f8705-h6705"
       ],
       "stars": 13,
-      "forks": 5,
+      "forks": 7,
       "language": "C",
-      "pushed_at": "2026-12-21T06:27:18Z",
+      "pushed_at": "2026-12-28T03:58:37Z",
       "archived": false,
-      "summary": "Hệ thống CI 26 nhóm ROM tự động hằng đêm (ImmortalWrt 25.12 K6.12 mt_wifi HNAT/WED Nhóm 05/06 & SNAPSHOT K6.18 PPE HNAT/WED Nhóm 15/16/21, tách biệt bản Thuần vs PassWall 2) cho SDMC NR3053, Viettel 32X6, Viettel vAP-120WD, ZBT-WG3526 và Xiaomi 3G/3 Pro — tìm ROM trực tiếp tại https://doanduy09.github.io/Duydoan-IPQ-MDT/."
+      "summary": "Hệ thống CI 33 nhóm ROM tự động (ImmortalWrt 25.12 K6.12 mt_wifi HNAT/WED & Qualcomm Full-NSS, SNAPSHOT K6.18 PPE/Airoha/Rockchip, và nhánh zte-zwrt K7.3 NPU/PON cho 39 mã ZTE ONT ZX279133/ZX279132 từ fxfall/ZWRT, tách biệt bản Thuần vs PassWall 2) — tìm ROM & tùy chọn LuCI trực tiếp tại https://doanduy09.github.io/Duydoan-IPQ-MDT/."
     },
     {
       "full_name": "Doanduy09/luci-app-doanduy-modem",
@@ -94,6 +96,24 @@
       "pushed_at": "2026-11-26T21:08:29Z",
       "archived": false,
       "summary": "Kho gói kernel module (kmods) đồng bộ trực tiếp với bản dựng diepkhoa/sdmc-nr3053-repo."
+    },
+    {
+      "full_name": "fxfall/ZWRT",
+      "url": "https://github.com/fxfall/ZWRT",
+      "category": "firmware",
+      "models": [
+        "ZTE ZX279133 / ZX279132 ONT (F7005/F7015/F7615/G7615/G7715/SR1010/SR7420 — tham khảo dòng ZTE XGS-PON; chưa có F8705)"
+      ],
+      "device_ids": [
+        "zte-f8705-h6705",
+        "zte-f6600p-f6601p"
+      ],
+      "stars": 925,
+      "forks": 458,
+      "language": "C",
+      "pushed_at": "2026-12-28T07:04:14Z",
+      "archived": false,
+      "summary": "Kho cộng đồng lớn nhất port ImmortalWrt Kernel 7.3 cho 39 mã ONT/Router ZTE ZX279133 & ZX279132 (NPU offload, PON, Smart SQM, Wi-Fi 6/7); đã tích hợp build CI tự động trong Doanduy09/Duydoan-IPQ-MDT (nhánh zte-zwrt). Chưa có DTS cho ZTE F8705."
     },
     {
       "full_name": "wmemcmp/h3601p",

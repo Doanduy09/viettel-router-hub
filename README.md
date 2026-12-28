@@ -5,7 +5,7 @@ Kho lưu trữ trung tâm (Single Source of Truth) do **DOANDUY (`Doanduy09`)** 
 > **Nguyên tắc dữ liệu & pháp lý:** Kho này **không** lưu trữ binary firmware độc quyền, dump ROM gốc nhà mạng hoặc proprietary blobs (tránh rủi ro DMCA). Thông số thiết bị Viettel (Wi-Fi 4 / Wi-Fi 5 / Wi-Fi 6 / Wi-Fi 7 XGS-PON trong `data/devices.json`, kèm liên kết DTS tới `Duydoan-IPQ-MDT`) và danh mục kho GitHub (`data/repos.json`) được kiểm tra schema, mức bằng chứng và đồng bộ bảng bằng CI (`scripts/catalog.py --check`). Metadata sao/fork đồng bộ qua GitHub GraphQL API.
 
 **Quy mô danh mục:** <!-- CATALOG_COUNTS_START -->
-18 dòng thiết bị (24 revision) và 35 kho GitHub
+18 dòng thiết bị (24 revision) và 36 kho GitHub
 <!-- CATALOG_COUNTS_END -->
 
 ---
@@ -89,8 +89,9 @@ Chỉ những profile mà hồ sơ thiết bị hoặc trang release đã nêu (
 
 | Kho lưu trữ | Dòng máy hỗ trợ | Sao / Fork | Ngôn ngữ | Cập nhật | Mô tả kỹ thuật |
 | :--- | :--- | :-: | :--- | :--- | :--- |
-| [`Doanduy09/Duydoan-IPQ-MDT`](https://github.com/Doanduy09/Duydoan-IPQ-MDT) | SDMC NR3053, Viettel 32X6, Viettel vAP-120WD, ZBT-WG3526 (16M/32M), Xiaomi 3G / 3 Pro | 13 / 5 | C | 2026-12-21 | Hệ thống CI 26 nhóm ROM tự động hằng đêm (ImmortalWrt 25.12 K6.12 mt_wifi HNAT/WED Nhóm 05/06 & SNAPSHOT K6.18 PPE HNAT/WED Nhóm 15/16/21, tách biệt bản Thuần vs PassWall 2) cho SDMC NR3053, Viettel 32X6, Viettel vAP-120WD, ZBT-WG3526 và Xiaomi 3G/3 Pro — tìm ROM trực tiếp tại https://doanduy09.github.io/Duydoan-IPQ-MDT/. |
+| [`Doanduy09/Duydoan-IPQ-MDT`](https://github.com/Doanduy09/Duydoan-IPQ-MDT) | SDMC NR3053, Viettel 32X6, Viettel vAP-120WD, ZBT-WG3526 (16M/32M), Xiaomi 3G / 3 Pro, ZTE ONT ZWRT (39 máy ZX279133/ZX279132) | 13 / 7 | C | 2026-12-28 | Hệ thống CI 33 nhóm ROM tự động (ImmortalWrt 25.12 K6.12 mt_wifi HNAT/WED & Qualcomm Full-NSS, SNAPSHOT K6.18 PPE/Airoha/Rockchip, và nhánh zte-zwrt K7.3 NPU/PON cho 39 mã ZTE ONT ZX279133/ZX279132 từ fxfall/ZWRT, tách biệt bản Thuần vs PassWall 2) — tìm ROM & tùy chọn LuCI trực tiếp tại https://doanduy09.github.io/Duydoan-IPQ-MDT/. |
 | [`Doanduy09/luci-app-doanduy-modem`](https://github.com/Doanduy09/luci-app-doanduy-modem) | SDMC NR3053, Viettel 32X6, Viettel vAP-120WD, OpenWrt / ImmortalWrt 25.12 & K6.18 | 0 / 0 | Shell | 2026-12-20 | Bộ ứng dụng LuCI DOANDUY 5G/LTE Modem Suite (v2.9.0+): quay số QMI/MBIM/XMM/ECM (L860-GL, FM350-GL, EM9190, RM520N), gộp băng thông Multi-WAN Bonding, Auto-Mesh Đa Chip, SmartHome & cập nhật OTA kênh đôi cho OpenWrt/ImmortalWrt. |
+| [`fxfall/ZWRT`](https://github.com/fxfall/ZWRT) | ZTE ZX279133 / ZX279132 ONT (F7005/F7015/F7615/G7615/G7715/SR1010/SR7420 — tham khảo dòng ZTE XGS-PON; chưa có F8705) | 925 / 458 | C | 2026-12-28 | Kho cộng đồng lớn nhất port ImmortalWrt Kernel 7.3 cho 39 mã ONT/Router ZTE ZX279133 & ZX279132 (NPU offload, PON, Smart SQM, Wi-Fi 6/7); đã tích hợp build CI tự động trong Doanduy09/Duydoan-IPQ-MDT (nhánh zte-zwrt). Chưa có DTS cho ZTE F8705. |
 | [`diepkhoa/sdmc-nr3053-repo`](https://github.com/diepkhoa/sdmc-nr3053-repo) | SDMC NR3053 | 9 / 3 | N/A | 2026-12-14 | Build ImmortalWrt 25.12.x tự động hàng tuần, ổn định, không cá nhân hóa, hỗ trợ U-Boot web recovery (uboot-ubi-httpd), bảo toàn 1 WAN + 3 LAN & MAC gốc. |
 | [`realldz/econet-42x6-openwrt`](https://github.com/realldz/econet-42x6-openwrt) | Viettel vGP-42X6V1 | 9 / 2 | Shell | 2026-10-20 | Port OpenWrt cộng đồng cho ONT Econet vGP-42X6V1 (Airoha EN7523): DTS, patch kernel và Image Builder. Ethernet/Wi-Fi thử nghiệm; đường quang GPON không hoạt động. |
 | [`wmemcmp/h3601p`](https://github.com/wmemcmp/h3601p) | ZTE ZXHN H3601P V9 | 4 / 0 | N/A | 2026-10-11 | Port OpenWrt độc lập, phân tích dump và tài liệu phần cứng chi tiết cho ZTE H3601P V9 (Sanechips ZX279128S, NPU, mt76 Wi-Fi 6). |
