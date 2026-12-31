@@ -393,6 +393,9 @@ def validate_data(
         if not isinstance(repo.get("archived"), bool):
             errors.append(f"{prefix} 'archived' must be a boolean")
 
+        if "unavailable" in repo and not isinstance(repo.get("unavailable"), bool):
+            errors.append(f"{prefix} 'unavailable' must be a boolean")
+
         pushed_at = repo.get("pushed_at") if isinstance(repo.get("pushed_at"), str) else ""
         if not is_valid_utc_timestamp(pushed_at):
             errors.append(f"{prefix} invalid ISO-8601 UTC pushed_at '{pushed_at}'")
@@ -480,6 +483,8 @@ def render_repos_sections(repos_doc: dict[str, Any]) -> str:
         ]
         for repo in cat_repos:
             archived_tag = " *(Archived)*" if repo["archived"] else ""
+            if repo.get("unavailable") is True:
+                archived_tag += " *(Nguồn tạm ẩn/404)*"
             repo_link = f"[`{escape_cell(repo['full_name'])}`]({repo['url']}){archived_tag}"
             models_str = ", ".join(escape_cell(m) for m in repo["models"])
             updated_date = repo["pushed_at"][:10]

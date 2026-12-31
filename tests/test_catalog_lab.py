@@ -256,6 +256,72 @@ class TestCatalogLab(unittest.TestCase):
         errors = catalog.validate_data(dev_copy, self.repos_doc, ROOT)
         self.assertTrue(any("url must point at repo" in e for e in errors))
 
+    def test_unavailable_repo_handling_and_schema(self) -> None:
+        # 1) Unavailable repo returning null passes without mutating historical metadata
+        sample_doc = {
+            "updated_at": "2026-01-01",
+            "repos": [
+                {
+                    "full_name": "active/repo",
+                    "stars": 1,
+                    "forks": 0,
+                    "pushed_at": "2026-01-01T00:00:00Z",
+                    "archived": False,
+                    "language": "C",
+                },
+                {
+                    "full_name": "gone/repo",
+                    "stars": 5,
+                    "forks": 2,
+                    "pushed_at": "2025-06-30T12:08:38Z",
+                    "archived": False,
+                    "unavailable": True,
+                    "language": "Python",
+                },
+            ],
+        }
+        updated, changed, missing = sync_github_stats.apply_graphql_results(
+            sample_doc,
+            {
+                "data": {
+                    "r0": {
+                        "stargazerCount": 1,
+                        "forkCount": 0,
+                        "pushedAt": "2026-01-01T00:00:00Z",
+                        "isArchived": False,
+                        "primaryLanguage": {"name": "C"},
+                    },
+                    "r1": None,
+                }
+            },
+        )
+        self.assertEqual(updated, 1)
+        self.assertFalse(changed)
+        self.assertEqual(missing, [])
+        self.assertEqual(sample_doc["repos"][1]["stars"], 5)
+        self.assertTrue(sample_doc["repos"][1]["unavailable"])
+
+        # 2) Unexpected null for active repo still fails closed
+        _, _, missing_active = sync_github_stats.apply_graphql_results(
+            sample_doc, {"data": {"r0": None, "r1": None}}
+        )
+        self.assertEqual(missing_active, ["active/repo"])
+
+        # 3) Total GraphQL failure returns updated=0 and lists active repos as missing
+        u0, _, m0 = sync_github_stats.apply_graphql_results(sample_doc, {"data": None})
+        self.assertEqual(u0, 0)
+        self.assertEqual(m0, ["active/repo"])
+
+        # 4) Non-boolean unavailable flag is rejected by catalog schema
+        repos_copy = copy.deepcopy(self.repos_doc)
+        repos_copy["repos"][0]["unavailable"] = "true"
+        errors = catalog.validate_data(self.devices_doc, repos_copy, ROOT)
+        self.assertTrue(any("'unavailable' must be a boolean" in e for e in errors))
+
+        # 5) README renders unavailable badge
+        rendered = catalog.render_repos_sections(self.repos_doc)
+        self.assertIn("Nguồn tạm ẩn/404", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()

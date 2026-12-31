@@ -66,9 +66,14 @@ def apply_graphql_results(
     for idx, repo in enumerate(repos_doc.get("repos", [])):
         node = data.get(f"r{idx}")
         full_name = repo.get("full_name") if isinstance(repo.get("full_name"), str) else f"repos[{idx}]"
+        is_unavailable = repo.get("unavailable") is True
         if not isinstance(node, dict):
-            missing.append(full_name)
+            if not is_unavailable:
+                missing.append(full_name)
             continue
+        if is_unavailable:
+            repo["unavailable"] = False
+            changed = True
         if isinstance(node.get("stargazerCount"), int) and repo.get("stars") != node["stargazerCount"]:
             repo["stars"] = node["stargazerCount"]
             changed = True
