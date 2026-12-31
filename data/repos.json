@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-31",
   "categories": [
     {
       "id": "firmware",
@@ -37,7 +37,7 @@
       "stars": 13,
       "forks": 7,
       "language": "C",
-      "pushed_at": "2026-12-28T03:58:37Z",
+      "pushed_at": "2026-12-31T02:52:12Z",
       "archived": false,
       "summary": "Hệ thống CI 33 nhóm ROM tự động (ImmortalWrt 25.12 K6.12 mt_wifi HNAT/WED & Qualcomm Full-NSS, SNAPSHOT K6.18 PPE/Airoha/Rockchip, và nhánh zte-zwrt K7.3 NPU/PON cho 39 mã ZTE ONT ZX279133/ZX279132 từ fxfall/ZWRT, tách biệt bản Thuần vs PassWall 2) — tìm ROM & tùy chọn LuCI trực tiếp tại https://doanduy09.github.io/Duydoan-IPQ-MDT/."
     },
@@ -59,7 +59,7 @@
       "stars": 0,
       "forks": 0,
       "language": "Shell",
-      "pushed_at": "2026-12-20T09:05:26Z",
+      "pushed_at": "2026-12-31T02:18:58Z",
       "archived": false,
       "summary": "Bộ ứng dụng LuCI DOANDUY 5G/LTE Modem Suite (v2.9.0+): quay số QMI/MBIM/XMM/ECM (L860-GL, FM350-GL, EM9190, RM520N), gộp băng thông Multi-WAN Bonding, Auto-Mesh Đa Chip, SmartHome & cập nhật OTA kênh đôi cho OpenWrt/ImmortalWrt."
     },
@@ -73,10 +73,10 @@
       "device_ids": [
         "sdmc-nr3053"
       ],
-      "stars": 9,
+      "stars": 8,
       "forks": 3,
       "language": "N/A",
-      "pushed_at": "2026-12-14T17:09:08Z",
+      "pushed_at": "2026-12-28T09:36:57Z",
       "archived": false,
       "summary": "Build ImmortalWrt 25.12.x tự động hàng tuần, ổn định, không cá nhân hóa, hỗ trợ U-Boot web recovery (uboot-ubi-httpd), bảo toàn 1 WAN + 3 LAN & MAC gốc."
     },
@@ -108,10 +108,10 @@
         "zte-f8705-h6705",
         "zte-f6600p-f6601p"
       ],
-      "stars": 925,
-      "forks": 458,
+      "stars": 991,
+      "forks": 504,
       "language": "C",
-      "pushed_at": "2026-12-28T07:04:14Z",
+      "pushed_at": "2026-12-31T01:56:27Z",
       "archived": false,
       "summary": "Kho cộng đồng lớn nhất port ImmortalWrt Kernel 7.3 cho 39 mã ONT/Router ZTE ZX279133 & ZX279132 (NPU offload, PON, Smart SQM, Wi-Fi 6/7); đã tích hợp build CI tự động trong Doanduy09/Duydoan-IPQ-MDT (nhánh zte-zwrt). Chưa có DTS cho ZTE F8705."
     },
@@ -125,7 +125,7 @@
       "device_ids": [
         "zte-h3601p"
       ],
-      "stars": 4,
+      "stars": 5,
       "forks": 0,
       "language": "N/A",
       "pushed_at": "2026-10-11T20:46:44Z",
@@ -143,7 +143,7 @@
         "sdmc-nr3053"
       ],
       "stars": 3,
-      "forks": 4,
+      "forks": 5,
       "language": "Python",
       "pushed_at": "2026-10-20T03:41:54Z",
       "archived": false,
@@ -160,7 +160,7 @@
         "sdmc-nr3053"
       ],
       "stars": 2,
-      "forks": 1,
+      "forks": 2,
       "language": "CSS",
       "pushed_at": "2026-12-07T03:34:36Z",
       "archived": false,
@@ -179,7 +179,7 @@
       "stars": 0,
       "forks": 0,
       "language": "HTML",
-      "pushed_at": "2026-12-21T07:35:15Z",
+      "pushed_at": "2026-12-27T17:26:50Z",
       "archived": false,
       "summary": "Tài liệu song ngữ Anh/Việt mổ xẻ phần cứng NR3053, bảng phân vùng MTD gốc (mtd0-mtd11), hướng dẫn flash/recovery OpenWrt 24.10, ImmortalWrt 25.12 và KeeneticOS."
     },
@@ -283,7 +283,7 @@
       "stars": 0,
       "forks": 0,
       "language": "N/A",
-      "pushed_at": "2026-12-21T08:38:45Z",
+      "pushed_at": "2026-12-28T09:34:33Z",
       "archived": false,
       "summary": "Kho biên dịch ImmortalWrt chuyên biệt cho Viettel SDMC NR3053 cập nhật thường xuyên."
     },
@@ -369,8 +369,8 @@
         "zte-h3601p",
         "zte-f608-f600w"
       ],
-      "stars": 537,
-      "forks": 144,
+      "stars": 542,
+      "forks": 146,
       "language": "Python",
       "pushed_at": "2026-10-23T06:17:19Z",
       "archived": false,
@@ -386,7 +386,7 @@
       "device_ids": [
         "viettel-vap-120wd"
       ],
-      "stars": 4,
+      "stars": 5,
       "forks": 6,
       "language": "JavaScript",
       "pushed_at": "2026-11-24T19:19:18Z",
@@ -625,7 +625,7 @@
       "stars": 0,
       "forks": 0,
       "language": "TypeScript",
-      "pushed_at": "2026-12-13T08:39:42Z",
+      "pushed_at": "2026-12-24T18:23:06Z",
       "archived": false,
       "summary": "Ứng dụng Windows local-first quản lý chỉ-đọc an toàn theo kiến trúc adapter, hỗ trợ đầu tiên cho ZTE F6600P."
     },
@@ -639,10 +639,10 @@
       "device_ids": [
         "viettel-vgp-42x6v1"
       ],
-      "stars": 9,
-      "forks": 2,
+      "stars": 11,
+      "forks": 5,
       "language": "Shell",
-      "pushed_at": "2026-10-20T19:00:37Z",
+      "pushed_at": "2026-12-24T11:46:15Z",
       "archived": false,
       "summary": "Port OpenWrt cộng đồng cho ONT Econet vGP-42X6V1 (Airoha EN7523): DTS, patch kernel và Image Builder. Ethernet/Wi-Fi thử nghiệm; đường quang GPON không hoạt động."
     }
