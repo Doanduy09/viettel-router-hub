@@ -142,15 +142,28 @@ def _known_repo_names(repos_doc: dict[str, Any]) -> set[str]:
 
 
 def _build_url_matches_repo(url: str, repo_name: str) -> bool:
-    if repo_name in url:
-        return True
-    if "/" not in repo_name:
+    if not isinstance(url, str) or "\\" in url or "/" not in repo_name:
         return False
-    owner, name = repo_name.split("/", 1)
-    ul = url.lower()
-    gh_prefix = f"https://github.com/{owner.lower()}/{name.lower()}"
-    pages_prefix = f"https://{owner.lower()}.github.io/{name.lower()}"
-    return ul.startswith(gh_prefix) or ul.startswith(pages_prefix)
+    from urllib.parse import urlsplit
+    import posixpath
+    try:
+        parsed = urlsplit(url.strip())
+    except ValueError:
+        return False
+    if parsed.scheme.lower() != "https" or parsed.username is not None or parsed.password is not None:
+        return False
+    host = (parsed.hostname or "").lower().rstrip(".")
+    norm_path = posixpath.normpath(parsed.path or "/").lower()
+    if ".." in parsed.path.split("/"):
+        return False
+    owner, name = (p.lower() for p in repo_name.split("/", 1))
+    if host == "github.com":
+        prefix = f"/{owner}/{name}"
+        return norm_path == prefix or norm_path.startswith(prefix + "/")
+    if host == f"{owner}.github.io":
+        prefix = f"/{name}"
+        return norm_path == prefix or norm_path.startswith(prefix + "/")
+    return False
 
 
 def _spec_has_uncertainty(rev: dict[str, Any]) -> bool:

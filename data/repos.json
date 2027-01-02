@@ -26,7 +26,7 @@
         "Viettel vAP-120WD",
         "ZBT-WG3526 (16M/32M)",
         "Xiaomi 3G / 3 Pro",
-        "ZTE ONT ZWRT (39 máy ZX279133/ZX279132)"
+        "ZTE ONT ZWRT (65 máy ZX279133/ZX279132)"
       ],
       "device_ids": [
         "sdmc-nr3053",
@@ -39,7 +39,7 @@
       "language": "C",
       "pushed_at": "2026-12-31T02:52:12Z",
       "archived": false,
-      "summary": "Hệ thống CI 33 nhóm ROM tự động (ImmortalWrt 25.12 K6.12 mt_wifi HNAT/WED & Qualcomm Full-NSS, SNAPSHOT K6.18 PPE/Airoha/Rockchip, và nhánh zte-zwrt K7.3 NPU/PON cho 39 mã ZTE ONT ZX279133/ZX279132 từ fxfall/ZWRT, tách biệt bản Thuần vs PassWall 2) — tìm ROM & tùy chọn LuCI trực tiếp tại https://doanduy09.github.io/Duydoan-IPQ-MDT/."
+      "summary": "Hệ thống CI 47 nhóm ROM tự động (ImmortalWrt 25.12 K6.12 mt_wifi HNAT/WED & Qualcomm Full-NSS, SNAPSHOT K6.18 PPE/Airoha/Rockchip, và nhánh zte-zwrt K7.3 NPU/PON cho 65 mã ZTE ONT ZX279133/ZX279132 từ fxfall/ZWRT, tách biệt bản Thuần vs PassWall 2) — tìm ROM & tùy chọn LuCI trực tiếp tại https://doanduy09.github.io/Duydoan-IPQ-MDT/."
     },
     {
       "full_name": "Doanduy09/luci-app-doanduy-modem",

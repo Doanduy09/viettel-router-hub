@@ -16,4 +16,4 @@ Dòng **ZTE ZXHN H3601P** (cùng các biến thể nhà mạng **HV3601P** và *
 
 ## 3. Tự động hóa trên Firmware gốc
 
-- [`byGOG/ZTE-H3601P`](https://github.com/byGOG/ZTE-H3601P): Script Python hỗ trợ khởi động lại ZTE H3601P tự động và kiểm tra sự thay đổi IP WAN.
+- [`byGOG/ZTE-H3601P`](https://github.com/byGOG/ZTE-H3601P) *(hiện trả HTTP 404 / không còn khả dụng)*: Script Python cũ hỗ trợ khởi động lại ZTE H3601P tự động và kiểm tra sự thay đổi IP WAN.

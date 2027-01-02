@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tempfile
 import urllib.error
@@ -29,11 +30,11 @@ def build_graphql_query(repo_names: list[str]) -> str:
         if "/" not in full_name:
             raise ValueError(f"Invalid repo full_name: {full_name}")
         owner, name = full_name.split("/", 1)
-        safe_owner = owner.replace('"', "")
-        safe_name = name.replace('"', "")
+        if not (re.fullmatch(r"[A-Za-z0-9_.-]+", owner) and re.fullmatch(r"[A-Za-z0-9_.-]+", name)):
+            raise ValueError(f"Unsafe repo full_name: {full_name}")
         fields.append(
-            f'  r{idx}: repository(owner: "{safe_owner}", name: "{safe_name}") {{ '
-            "stargazerCount forkCount pushedAt isArchived primaryLanguage { name } }"
+            f'  r{idx}: repository(owner: "{owner}", name: "{name}") {{ '
+            "nameWithOwner stargazerCount forkCount pushedAt isArchived primaryLanguage { name } }"
         )
     return "query {\n" + "\n".join(fields) + "\n}"
 
@@ -60,16 +61,31 @@ def apply_graphql_results(
     repos_doc: dict[str, Any], gql_response: dict[str, Any]
 ) -> tuple[int, bool, list[str]]:
     data = gql_response.get("data") or {}
+    errors = gql_response.get("errors") or []
+    error_by_alias: dict[str, str] = {}
+    for err in errors:
+        if isinstance(err, dict):
+            path = err.get("path")
+            if isinstance(path, list) and path and isinstance(path[0], str):
+                error_by_alias[path[0]] = str(err.get("type") or "ERROR")
     updated = 0
     changed = False
     missing: list[str] = []
     for idx, repo in enumerate(repos_doc.get("repos", [])):
-        node = data.get(f"r{idx}")
+        alias = f"r{idx}"
+        node = data.get(alias)
         full_name = repo.get("full_name") if isinstance(repo.get("full_name"), str) else f"repos[{idx}]"
         is_unavailable = repo.get("unavailable") is True
         if not isinstance(node, dict):
-            if not is_unavailable:
+            # Never wipe existing stats on NOT_FOUND or transient GraphQL/token errors
+            if error_by_alias.get(alias) == "NOT_FOUND" and not is_unavailable:
                 missing.append(full_name)
+            elif not is_unavailable:
+                missing.append(full_name)
+            continue
+        got_name = node.get("nameWithOwner")
+        if isinstance(got_name, str) and got_name.lower() != full_name.lower():
+            missing.append(full_name)
             continue
         if is_unavailable:
             repo["unavailable"] = False

@@ -77,12 +77,12 @@
           "url": "https://doanduy09.github.io/Duydoan-IPQ-MDT/?q=NR3053"
         },
         {
-          "label": "ImmortalWrt 25.12.2",
+          "label": "ImmortalWrt 25.12.3",
           "repo": "diepkhoa/sdmc-nr3053-repo",
-          "ref": "v25.12.2",
+          "ref": "v25.12.3",
           "profile": "sdmc_nr3053",
           "artifact": "squashfs-sysupgrade.bin",
-          "url": "https://github.com/diepkhoa/sdmc-nr3053-repo/releases/tag/v25.12.2"
+          "url": "https://github.com/diepkhoa/sdmc-nr3053-repo/releases/tag/v25.12.3"
         }
       ]
     },
